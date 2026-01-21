@@ -1,0 +1,237 @@
+/* App specific styles */
+.App {
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Smooth scroll container */
+.smooth-scroll-container {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Cursor styles */
+.custom-cursor {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+}
+
+/* Magnetic button wrapper */
+.magnetic-wrapper {
+  display: inline-block;
+  position: relative;
+}
+
+/* Loading screen specific */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--background);
+}
+
+/* Navbar specific */
+.navbar-backdrop {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Hero section */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+}
+
+.hero-grid-lines {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0;
+}
+
+.hero-grid-line {
+  border-left: 1px solid var(--foreground);
+  height: 100%;
+}
+
+/* Service card hover effects */
+.service-card {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateX(10px);
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--primary) 0.1, transparent);
+  transition: left 0.5s ease;
+}
+
+.service-card:hover::before {
+  left: 100%;
+}
+
+/* Portfolio card stack */
+.card-stack-container {
+  position: relative;
+  min-height: 200vh;
+}
+
+.card-stack-sticky {
+  position: sticky;
+  top: 5rem;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* About section stats */
+.stat-card {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.stat-card::after {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--primary);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.stat-card:hover::after {
+  opacity: 1;
+}
+
+/* Contact form */
+.contact-input {
+  transition: all 0.3s ease;
+}
+
+.contact-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px oklch(0.6 0.25 25 / 0.1);
+  outline: none;
+}
+
+/* Footer */
+.footer-link {
+  position: relative;
+  display: inline-block;
+}
+
+.footer-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+
+.footer-link:hover::after {
+  width: 100%;
+}
+
+/* Parallax gallery */
+.parallax-image {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.parallax-image img {
+  transition: transform 0.7s ease;
+}
+
+.parallax-image:hover img {
+  transform: scale(1.1);
+}
+
+/* Client marquee */
+.marquee-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.marquee-gradient-left {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 8rem;
+  background: linear-gradient(to right, var(--background), transparent);
+  z-index: 10;
+}
+
+.marquee-gradient-right {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 8rem;
+  background: linear-gradient(to left, var(--background), transparent);
+  z-index: 10;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .hero-grid-lines {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .service-card:hover {
+    transform: translateX(0);
+  }
+  
+  .marquee-gradient-left,
+  .marquee-gradient-right {
+    width: 4rem;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print styles */
+@media print {
+  .navbar,
+  .floating-elements,
+  .custom-cursor,
+  .loading-screen {
+    display: none !important;
+  }
+}
