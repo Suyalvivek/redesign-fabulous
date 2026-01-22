@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap");
 
 @import "tailwindcss";
 @import "tw-animate-css";
@@ -9,278 +9,157 @@
 :root {
   color-scheme: light dark; 
 
-  --background: #FFFFFF; /* White */
-  --foreground: #1A1A1A;  /* Dark Gray */
+  --background: #ffffff;
+  --foreground: #0a0a0a;
 
-  --card: #FFFFFF;
-  --card-foreground: #1A1A1A;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
 
-  --popover: #FFFFFF;
-  --popover-foreground: #1A1A1A;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
 
-  --primary: #FF0055; /* Red */
+  --primary: #FF3366; /* Vibrant Modern Red/Pink */
   --primary-foreground: #FFFFFF;
 
-  --secondary: #F0F0F0; /* Light Gray */
-  --secondary-foreground: #1A1A1A;
+  --secondary: #F3F4F6;
+  --secondary-foreground: #1F2937;
 
-  --muted: #F8F8F8;
-  --muted-foreground: #6B7280; /* Gray */
+  --muted: #F3F4F6;
+  --muted-foreground: #6B7280;
 
-  --accent: #FF00551A; /* Red with alpha */
-  --accent-foreground: #1A1A1A;
+  --accent: #FF336615;
+  --accent-foreground: #0a0a0a;
 
-  --destructive: #EF4444; /* Red */
+  --destructive: #EF4444;
 
-  --border: #E0E0E0; /* Light Gray */
-  --input: #E0E0E0;
-  --ring: #FF0055;
+  --border: #E5E7EB;
+  --input: #E5E7EB;
+  --ring: #FF3366;
 
-  --radius: 0.625rem;
-
-  --chart-1: #FF0055;
-  --chart-2: #6366F1;
-  --chart-3: #10B981;
-  --chart-4: #F59E0B;
-  --chart-5: #0EA5E9;
-
-  --sidebar: #FFFFFF;
-  --sidebar-foreground: #1A1A1A;
-  --sidebar-primary: #FF0055;
-  --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #F0F0F0;
-  --sidebar-accent-foreground: #1A1A1A;
-  --sidebar-border: #E0E0E0;
-  --sidebar-ring: #FF0055;
+  --radius: 0.75rem;
 }
 
 .dark {
   color-scheme: dark;
 
-  --background: oklch(0.08 0 0);
-  --foreground: oklch(0.96 0 0);
+  --background: #050505; /* Deep Black */
+  --foreground: #FFFFFF;
 
-  --card: oklch(0.205 0 0);
---card-foreground: oklch(0.96 0 0);
+  --card: #121212;
+  --card-foreground: #FFFFFF;
 
+  --popover: #121212;
+  --popover-foreground: #FFFFFF;
 
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.96 0 0);
+  --primary: #FF3366; 
+  --primary-foreground: #FFFFFF;
 
-  --primary: oklch(0.65 0.28 25);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.65 0.28 25 / 0.25);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 14%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --secondary: #1E1E1E;
+  --secondary-foreground: #FFFFFF;
+
+  --muted: #1E1E1E;
+  --muted-foreground: #A3A3A3;
+
+  --accent: #FF336625;
+  --accent-foreground: #FFFFFF;
+
+  --destructive: #7F1D1D;
+
+  --border: #262626;
+  --input: #262626;
+  --ring: #FF3366;
 }
 
 /* =====================================================
-   BASE RESET & TRANSITIONS
+   BASE RESET
 ===================================================== */
 * {
   box-sizing: border-box;
+  border-color: var(--border);
 }
-
-html {
-  scroll-behavior: smooth;
-}
-
-
 
 body {
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: "Outfit", sans-serif;
   background-color: var(--background);
   color: var(--foreground);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
-  /* CRITICAL: Allows theme transition to animate smoothly */
-  transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease;
-}
-
-@layer base {
-  * {
-    border-color: var(--border);
-    outline-color: color-mix(in oklch, var(--ring) 50%, transparent);
-  }
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* =====================================================
-   SELECTION & SCROLLBAR
+   UTILITIES
 ===================================================== */
-::selection {
-  background: oklch(0.6 0.25 25 / 0.4);
-  color: oklch(0.98 0 0);
-}
 
-::-webkit-scrollbar {
-  width: 0px;
-  background: transparent;
-}
-
-/* =====================================================
-   GLOBAL UTILITIES
-===================================================== */
-.gradient-text {
+/* Text Gradients */
+.text-gradient-flow {
   background: linear-gradient(
-    135deg,
-    oklch(0.65 0.28 25),
-    oklch(0.5 0.2 15)
+    300deg,
+    #FF3366,
+    #FF6B6B,
+    #4ECDC4,
+    #45B7D1,
+    #FF3366
   );
+  background-size: 300% 300%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  animation: gradient-flow 8s ease infinite;
 }
 
-.text-mask {
-  overflow: hidden;
+.text-gradient-subtle {
+    background: linear-gradient(to right, var(--foreground), var(--muted-foreground));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
-.text-mask > * {
-  display: block;
+
+/* Glassmorphism */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
-.magnetic-btn {
-  position: relative;
-  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+.dark .glass-panel {
+  background: rgba(10, 10, 10, 0.6);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.noise-overlay::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 1;
+/* Fluid Backgrounds */
+.bg-mesh {
+    background-color: #000000;
+    background-image: 
+        radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+        radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+        radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
 }
 
-/* =====================================================
-   ANIMATIONS
-===================================================== */
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+/* Animations */
+@keyframes gradient-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
-.animate-marquee {
-  animation: marquee 30s linear infinite;
-}
-
-@keyframes float {
+@keyframes float-slow {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-20px); }
+  50% { transform: translateY(-15px); }
 }
 
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-@keyframes pulse-glow {
-  0%, 100% {
-    box-shadow: 0 0 20px oklch(0.6 0.25 25 / 0.2);
-  }
-  50% {
-    box-shadow: 0 0 40px oklch(0.6 0.25 25 / 0.5);
-  }
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 3s ease-in-out infinite;
-}
-
-@keyframes text-shimmer {
-  0% { background-position: -200% center; }
-  100% { background-position: 200% center; }
-}
-
-.text-shimmer {
-  background: linear-gradient(
-    90deg,
-    oklch(0.98 0 0),
-    oklch(0.6 0.25 25),
-    oklch(0.98 0 0)
-  );
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: text-shimmer 3s linear infinite;
-}
-
-/* =====================================================
-   EFFECTS
-===================================================== */
-.glow {
-  box-shadow: 0 0 40px oklch(0.6 0.25 25 / 0.4);
-}
-
-.red-glow {
-  box-shadow:
-    0 0 20px oklch(0.6 0.25 25 / 0.3),
-    0 0 40px oklch(0.6 0.25 25 / 0.2),
-    0 0 60px oklch(0.6 0.25 25 / 0.1);
-}
-
-@keyframes border-glow {
-  0%, 100% {
-    border-color: oklch(0.6 0.25 25 / 0.3);
-  }
-  50% {
-    border-color: oklch(0.6 0.25 25 / 0.8);
-  }
-}
-
-.animate-border-glow {
-  animation: border-glow 2s ease-in-out infinite;
-}
-
-/* =====================================================
-   3D / LAYOUT HELPERS
-===================================================== */
-.perspective-1000 {
-  perspective: 1000px;
-}
-
-.preserve-3d {
-  transform-style: preserve-3d;
-}
-
-.horizontal-scroll {
-  display: flex;
-  flex-wrap: nowrap;
-}
-
-.stagger-children > * {
-  opacity: 0;
-  transform: translateY(30px);
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
 }
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -299,28 +178,4 @@ body {
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-}
-@keyframes shine {
-  0% {
-    transform: translateX(-120%);
-  }
-  40% {
-    transform: translateX(120%);
-  }
-  100% {
-    transform: translateX(120%);
-  }
 }

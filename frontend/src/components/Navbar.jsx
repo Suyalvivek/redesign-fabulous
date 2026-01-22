@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MagneticButton } from "./MagneticButton";
-import { Sun, Moon } from "lucide-react"; // Recommended for professional icons
+import { Sun, Moon, ArrowRight, Globe, Shield, Zap, Layout, BarChart, Users, Laptop, Smartphone, Search, MapPin, Database, Award } from "lucide-react";
 
 import {
   NavigationMenu,
@@ -17,7 +17,7 @@ export function Navbar({ isDark, setIsDark }) {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 20);
     };
     window.addEventListener("scroll", handleScroll);
 
@@ -31,699 +31,336 @@ export function Navbar({ isDark, setIsDark }) {
   }, [isDark]);
 
   const triggerStyles = `
-  relative bg-transparent px-0 py-2
-  inline-flex items-center gap-2
-  text-sm font-semibold tracking-wide transition-colors duration-300
-  text-primary dark:text-red-400
-  hover:text-primary dark:hover:text-red-400
-  data-[state=open]:text-primary dark:data-[state=open]:text-red-400
-  after:absolute after:left-0 after:-bottom-1
-  after:h-[2px] after:w-[calc(100%-1.25rem)]
-  after:bg-gradient-to-r after:from-primary after:to-red-800
-  after:scale-x-0 after:origin-left
-  after:transition-transform after:duration-300
-  data-[state=open]:after:scale-x-100
-  !bg-transparent hover:!bg-transparent
-  data-[state=open]:!bg-transparent
-  focus:!bg-transparent
-`;
+    group inline-flex h-10 w-max items-center justify-center rounded-lg bg-transparent px-3 py-2 text-sm font-medium transition-colors hover:bg-accent/50 focus:bg-accent/50 focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50
+  `;
 
   return (
     <motion.header
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        isScrolled
-          ? "bg-white/50 dark:bg-black/45 backdrop-blur-2xl\
-       shadow-lg dark:shadow-none\
-       border-b border-white/30 dark:border-white/10\
-       supports-[backdrop-filter]:bg-white/45\
-       supports-[backdrop-filter]:dark:bg-black/40"
-          : "bg-transparent border-b border-transparent"
-      }`}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed top-6 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none"
     >
-      {/* Top Accent */}
-      <div className="h-1 bg-gradient-to-r from-red-700 via-red-600 to-red-800" />
-
-      {/* Glass Grain Overlay */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.08),transparent_40%)]
-                dark:bg-[radial-gradient(circle_at_30%_20%,rgba(255,0,0,0.05),transparent_45%)]" />
-
-      <nav className="container mx-auto px-4 lg:px-8 py-3 flex items-center justify-between">
-        {/* Logo - Image-based for branding */}
-        <a href="/" className="relative z-10 shrink-0 flex items-center gap-2">
+      <div
+        className={`pointer-events-auto flex items-center justify-between transition-all duration-300 rounded-2xl border ${isScrolled
+          ? "bg-background/80 backdrop-blur-md shadow-lg border-border/50 py-2 px-6 w-full max-w-[90rem]"
+          : "bg-background/50 backdrop-blur-sm border-transparent py-3 px-8 w-full max-w-[95rem]"
+          }`}
+      >
+        {/* Logo */}
+        <a href="/" className="relative z-20 flex items-center gap-2 group mr-8">
           <img
             src="/images/fab-logo.webp"
             alt="Fabulous Media"
-            className="h-8 w-auto object-contain
-           drop-shadow-sm dark:brightness-110"
+            className="h-8 w-auto object-contain drop-shadow-sm dark:brightness-110"
           />
         </a>
 
         {/* Desktop Navigation */}
-        <div className="hidden lg:flex items-center gap-10">
+        <div className="hidden xl:flex items-center flex-1 justify-center">
           <NavigationMenu>
-            <NavigationMenuList className="flex gap-10">
-              
-              {/* 1. DIGITAL SERVICE HUB (HOME) */}
+            <NavigationMenuList className="gap-1">
+
+              {/* HOME */}
+              <NavigationMenuItem>
+                <a href="/" className={triggerStyles}>
+                  Home
+                </a>
+              </NavigationMenuItem>
+
+              {/* SERVICES */}
               <NavigationMenuItem>
                 <NavigationMenuTrigger className={triggerStyles}>
-                  HOME
+                  Services
                 </NavigationMenuTrigger>
-                <NavigationMenuContent>
+                <NavigationMenuContent className="-left-1/3">
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="w-screen max-w-screen-xl
-bg-white/50 dark:bg-black/45
-backdrop-blur-2xl
-supports-[backdrop-filter]:bg-white/45
-supports-[backdrop-filter]:dark:bg-black/40
-border border-border dark:border-white/10
-rounded-2xl shadow-2xl overflow-hidden p-12"
+                    className="w-[1000px] p-8 bg-popover text-popover-foreground rounded-3xl shadow-2xl border border-border grid grid-cols-4 gap-8"
                   >
-                    <div className="grid grid-cols-4 gap-14">
-                      {/* Column 1 */}
-                      <div>
-                        <h4 className="font-bold mb-4 text-foreground dark:text-white uppercase tracking-widest text-xs">Presence – India</h4>
-                        <ul className="space-y-2 text-sm">
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              Gurgaon
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
+                    {/* Column 1 */}
+                    <div className="space-y-4">
+                      <h4 className="font-bold text-sm tracking-wider uppercase text-primary border-b border-border pb-2">Growth Marketing</h4>
+                      <ul className="space-y-3">
+                        {['Performance Marketing (PPC, Paid Ads)', 'SEO & Organic Growth', 'Social Media Marketing', 'Influencer Marketing'].map((item) => (
+                          <li key={item}>
+                            <a href="#" className="text-sm hover:text-primary transition-colors block leading-tight">{item}</a>
                           </li>
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              Delhi
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Column 2 */}
+                    <div className="space-y-4">
+                      <h4 className="font-bold text-sm tracking-wider uppercase text-primary border-b border-border pb-2">Conversion & CRO</h4>
+                      <ul className="space-y-3">
+                        {['Conversion Rate Optimization (CRO)', 'Landing Pages & Funnels', 'Buyer Persona & Journey Mapping', 'A/B Testing & Analytics'].map((item) => (
+                          <li key={item}>
+                            <a href="#" className="text-sm hover:text-primary transition-colors block leading-tight">{item}</a>
                           </li>
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              Jaipur
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Column 3 */}
+                    <div className="space-y-4">
+                      <h4 className="font-bold text-sm tracking-wider uppercase text-primary border-b border-border pb-2">Content & Brand</h4>
+                      <ul className="space-y-3">
+                        {['Content Marketing', 'Video & Short-Form Content', 'Digital PR & Reputation Management', 'Branding & Visual Identity'].map((item) => (
+                          <li key={item}>
+                            <a href="#" className="text-sm hover:text-primary transition-colors block leading-tight">{item}</a>
                           </li>
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              Mumbai
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Column 4 */}
+                    <div className="space-y-4">
+                      <h4 className="font-bold text-sm tracking-wider uppercase text-primary border-b border-border pb-2">UX & Technology</h4>
+                      <ul className="space-y-3">
+                        {['UI/UX Design', 'Website & Landing Page Design', 'Web Development', 'Marketing Automation & Chatbots'].map((item) => (
+                          <li key={item}>
+                            <a href="#" className="text-sm hover:text-primary transition-colors block leading-tight">{item}</a>
                           </li>
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              Bangalore
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                        </ul>
-                        <h4 className="font-bold mt-8 mb-4 text-foreground dark:text-white uppercase tracking-widest text-xs">Presence – Global</h4>
-                        <ul className="space-y-2 text-sm">
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              USA
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                        </ul>
-                      </div>
-                      {/* Column 2 */}
-                      <div>
-                        <h4 className="font-bold mb-4 text-foreground dark:text-white uppercase tracking-widest text-xs">Digital Agency Services</h4>
-                        <ul className="space-y-2 text-sm">
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              Integrated Digital Marketing
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              SEO Service
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              Social Media Marketing Service
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              Facebook Marketing Service
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              Digital Marketing Agency
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              PPC & Paid Ads Service
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              Digital Marketing Planning
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              Content Marketing Service
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                        </ul>
-                      </div>
-                      {/* Column 3 */}
-                      <div>
-                        <h4 className="font-bold mb-4 text-foreground dark:text-white uppercase tracking-widest text-xs">About Us</h4>
-                        <ul className="space-y-2 text-sm">
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              Careers
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              Contact Us
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                        </ul>
-                      </div>
-                      {/* Column 4 – Image */}
-                      <div className="relative rounded-xl overflow-hidden bg-muted dark:bg-slate-900">>
-                        <img src="/images/Branding.webp" alt="Fabulous Media Growth" className="absolute inset-0 w-full h-full object-cover opacity-80 dark:opacity-100" />
-                        <div className="absolute inset-0 bg-black/40" />
-                        <div className="relative z-10 h-full flex flex-col justify-end p-6 text-white">
-                          <h5 className="text-lg font-bold">Award-Winning Digital Agency</h5>
-                          <p className="text-xs opacity-90 mt-2">Driving growth across India & globally.</p>
-                        </div>
-                      </div>
+                        ))}
+                      </ul>
                     </div>
                   </motion.div>
                 </NavigationMenuContent>
               </NavigationMenuItem>
 
-              {/* 2. REVENUE MARKETING & CRO */}
+              {/* SOLUTIONS */}
               <NavigationMenuItem>
                 <NavigationMenuTrigger className={triggerStyles}>
-                  REVENUE MARKETING & CRO
-                </NavigationMenuTrigger>
-                <NavigationMenuContent className="data-[state=open]:animate-none data-[state=closed]:animate-none">
-                  <div className="w-[1100px]
-bg-white/50 dark:bg-black/45
-backdrop-blur-2xl
-supports-[backdrop-filter]:bg-white/45
-supports-[backdrop-filter]:dark:bg-black/40
-border border-border dark:border-white/10
-rounded-2xl shadow-2xl overflow-hidden p-10 grid grid-cols-4 gap-10">
-                    <div>
-                      <h4 className="font-bold mb-4 text-slate-900 dark:text-white text-xs uppercase tracking-widest">Marketing Automation</h4>
-                      <ul className="space-y-2 text-sm">
-                        <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                          <span className="relative inline-block">
-                            Drip Marketing
-                            <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" /> 
-                          </span>
-                        </li>
-                        <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                          <span className="relative inline-block">
-                            Live Chat for Business
-                            <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" /> 
-                          </span>
-                        </li>
-                        <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                          <span className="relative inline-block">
-                            Chatbots for Business
-                            <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" /> 
-                          </span>
-                        </li>
-                      </ul>
-                        <h4 className="font-bold mt-8 mb-4 text-foreground dark:text-white text-xs uppercase tracking-widest">Inbound Marketing</h4>
-                      <ul className="space-y-2 text-sm">
-                        <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                          <span className="relative inline-block">
-                            Content Marketing
-                            <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" /> 
-                          </span>
-                        </li>
-                        <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                          <span className="relative inline-block">
-                            Email Marketing
-                            <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" /> 
-                          </span>
-                        </li>
-                      </ul>
-                    </div>
-                    <div>
-                      <h4 className="font-bold mb-4 text-foreground dark:text-white text-xs uppercase tracking-widest">CRO</h4>
-                      <ul className="space-y-2 text-sm">
-                        <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                          <span className="relative inline-block">
-                            Landing Pages & Funnels
-                            <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" /> 
-                          </span>
-                        </li>
-                        <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                          <span className="relative inline-block">
-                            Buyer Persona
-                            <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" /> 
-                          </span>
-                        </li>
-                      </ul>
-                    </div>
-                    <div>
-                      <h4 className="font-bold mb-4 text-foreground dark:text-white text-xs uppercase tracking-widest">B2B Marketing</h4>
-                      <ul className="space-y-2 text-sm">
-                        <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                          <span className="relative inline-block">
-                            Entrepreneur
-                            <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" /> 
-                          </span>
-                        </li>
-                      </ul>
-                    </div>
-                    <div className="relative rounded-xl overflow-hidden bg-muted dark:bg-slate-900">>
-                      <img src="/images/CRO.webp" alt="Revenue Growth" className="absolute inset-0 w-full h-full object-cover" />
-                      <div className="absolute inset-0 bg-black/40" />
-                      <div className="relative z-10 h-full flex flex-col justify-end p-6 text-white">
-                        <h5 className="text-lg font-bold">Revenue Growth</h5>
-                        <p className="text-xs opacity-90 mt-2">Automation & CRO strategies that convert.</p>
-                      </div>
-                    </div>
-                  </div>
-                </NavigationMenuContent>
-              </NavigationMenuItem>
-
-              {/* 3. UX & INTERACTIVE */}
-              <NavigationMenuItem>
-                <NavigationMenuTrigger className={triggerStyles}>
-                  UX & INTERACTIVE
-                </NavigationMenuTrigger>
-                <NavigationMenuContent className="data-[state=open]:animate-none data-[state=closed]:animate-none">
-                  <div className="w-[1000px]
-bg-white/50 dark:bg-black/45
-backdrop-blur-2xl
-supports-[backdrop-filter]:bg-white/45
-supports-[backdrop-filter]:dark:bg-black/40
-border border-border dark:border-white/10
-rounded-2xl shadow-2xl overflow-hidden p-10 grid grid-cols-5 gap-10">
-                    <div>
-                        <h4 className="font-bold mb-4 text-foreground dark:text-white text-xs uppercase tracking-widest">Website Design</h4>
-                      <ul className="space-y-2 text-sm">
-                        <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                          <span className="relative inline-block">
-                            Website Redesign
-                            <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" /> 
-                          </span>
-                        </li>
-                        <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                          <span className="relative inline-block">
-                            Landing Page
-                            <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" /> 
-                          </span>
-                        </li>
-                        <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                          <span className="relative inline-block">
-                            Microsites
-                            <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" /> 
-                          </span>
-                        </li>
-                        <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                          <span className="relative inline-block">
-                            Ecommerce Website
-                            <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" /> 
-                          </span>
-                        </li>
-                      </ul>
-                        <h4 className="font-bold mt-8 mb-4 text-foreground dark:text-white text-xs uppercase tracking-widest">UI & UX</h4>
-                      <ul className="space-y-2 text-sm">
-                        <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                          <span className="relative inline-block">
-                            Website Design
-                            <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" /> 
-                          </span>
-                        </li>
-                      </ul>
-                    </div>
-                    <div>
-                      <h4 className="font-bold mb-4 text-foreground dark:text-white text-xs uppercase tracking-widest">Web Services</h4>
-                      <ul className="space-y-2 text-sm">
-                        <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                          <span className="relative inline-block">
-                            Hosting
-                            <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" /> 
-                          </span>
-                        </li>
-                        <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                          <span className="relative inline-block">
-                            Domain
-                            <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" /> 
-                          </span>
-                        </li>
-                        <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                          <span className="relative inline-block">
-                            G-Suite
-                            <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" /> 
-                          </span>
-                        </li>
-                      </ul>
-                    </div>
-                    <div>
-                      <h4 className="font-bold mb-4 text-foreground dark:text-white text-xs uppercase tracking-widest">Branding</h4>
-                      <ul className="space-y-2 text-sm">
-                        <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                          <span className="relative inline-block">
-                            Logo
-                            <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" /> 
-                          </span>
-                        </li>
-                        <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                          <span className="relative inline-block">
-                            Print Design
-                            <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" /> 
-                          </span>
-                        </li>
-                      </ul>
-                    </div>
-                    <div /> {/* Spacer */}
-                    <div className="relative rounded-xl overflow-hidden bg-muted dark:bg-slate-900">>
-                      <img src="/images/Hub.webp" alt="UX" className="absolute inset-0 w-full h-full object-cover" />
-                      <div className="absolute inset-0 bg-black/40" />
-                      <div className="relative z-10 h-full flex flex-col justify-end p-6 text-white">
-                        <h5 className="text-lg font-bold">Experiences</h5>
-                        <p className="text-xs opacity-90 mt-2">Websites & digital infrastructure.</p>
-                      </div>
-                    </div>
-                  </div>
-                </NavigationMenuContent>
-              </NavigationMenuItem>
-
-              {/* 4. INDUSTRIES & CASELETS */}
-              <NavigationMenuItem>
-                <NavigationMenuTrigger className={triggerStyles}>
-                  INDUSTRIES & CASELETS
+                  Solutions
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <div className="w-screen max-w-screen-xl
-bg-white/50 dark:bg-black/45
-backdrop-blur-2xl
-supports-[backdrop-filter]:bg-white/45
-supports-[backdrop-filter]:dark:bg-black/40
-border border-slate-200 dark:border-white/10
-rounded-2xl shadow-2xl overflow-hidden p-12 grid grid-cols-4 gap-14">
-                    <div className="space-y-8">
-                      <div>
-                        <h4 className="font-bold mb-3 text-foreground dark:text-white text-xs uppercase">Education Marketing</h4>
-                        <ul className="space-y-2 text-sm">
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              Small Business
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              Email Marketing
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                        </ul>
-                      </div>
-                      <div>
-                        <h4 className="font-bold mb-3 text-foreground dark:text-white text-xs uppercase">Dermatology</h4>
-                        <ul className="space-y-2 text-sm">
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              Derma Miracle
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                        </ul>
-                      </div>
-                      <div>
-                        <h4 className="font-bold mb-3 text-foreground dark:text-white text-xs uppercase">Jewellery</h4>
-                        <ul className="space-y-2 text-sm">
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              Jewelsify
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                        </ul>
-                      </div>
-                      <div>
-                        <h4 className="font-bold mb-3 text-foreground dark:text-white text-xs uppercase">Institute</h4>
-                        <ul className="space-y-2 text-sm">
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              Eden IAS
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              Chanakya IAS Academy
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              Chimes Aviation Academy
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                        </ul>
-                      </div>
-                    </div>
-                    <div className="space-y-8">
-                      <div>
-                        <h4 className="font-bold mb-3 text-slate-900 dark:text-white text-xs uppercase">Health & Wellness</h4>
-                        <ul className="space-y-2 text-sm">
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              Health Upwardly Mobile
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              Wellpro
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              WakeUp Life
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              Kadji Care
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                        </ul>
-                      </div>
-                      <div>
-                        <h4 className="font-bold mb-3 text-slate-900 dark:text-white text-xs uppercase">Automobile</h4>
-                        <ul className="space-y-2 text-sm">
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              IPLTech Electric
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              Sukoon Solutions
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              Hydra Electric
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                        </ul>
-                      </div>
-                      <div>
-                        <h4 className="font-bold mb-3 text-slate-900 dark:text-white text-xs uppercase">Life Coach</h4>
-                        <ul className="space-y-2 text-sm">
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              Deepak Bajaj
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                        </ul>
-                      </div>
-                    </div>
-                    <div className="space-y-8">
-                      <div>
-                        <h4 className="font-bold mb-3 text-slate-900 dark:text-white text-xs uppercase">Education</h4>
-                        <ul className="space-y-2 text-sm">
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              Gyan Vihar University
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              Mount Olympus School
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              Dewan V.S. Group Of Institution
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              NDIM
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                        </ul>
-                      </div>
-                      <div>
-                        <h4 className="font-bold mb-3 text-slate-900 dark:text-white text-xs uppercase">Business</h4>
-                        <ul className="space-y-2 text-sm">
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              Airlines Technology
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              Artsy Craftsy
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              Masan Group
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                          <li className="group relative cursor-pointer text-muted-foreground dark:text-slate-400 transition-colors duration-300 hover:text-primary dark:hover:text-red-500">
-                            <span className="relative inline-block">
-                              Olive Apartment
-                              <span className="absolute left-0 -bottom-0.5 h-[2px] w-full bg-gradient-to-r from-primary to-red-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
-                            </span>
-                          </li>
-                        </ul>
-                      </div>
-                      <a href="/caselets" className="inline-flex items-center gap-2 text-orange-600 font-bold text-sm mt-4 hover:underline">View More →</a>
-                    </div>
-                    <div className="relative rounded-xl overflow-hidden bg-muted dark:bg-slate-900">>
-                      <img src="/images/Caselets.webp" alt="Industries" className="absolute inset-0 w-full h-full object-cover" />
-                    </div>
-                  </div>
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="w-[300px] p-6 bg-popover text-popover-foreground rounded-3xl shadow-2xl border border-border"
+                  >
+                    <ul className="space-y-4">
+                      {[
+                        'Lead Generation for Businesses',
+                        'E-commerce Growth',
+                        'Startup Growth & Go-To-Market',
+                        'B2B Demand Generation',
+                        'Local Business Growth',
+                        'Personal Brand Growth'
+                      ].map((item) => (
+                        <li key={item}>
+                          <a href="#" className="text-sm font-medium hover:text-primary transition-colors block">{item}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </motion.div>
                 </NavigationMenuContent>
               </NavigationMenuItem>
+
+              {/* INDUSTRIES */}
+              <NavigationMenuItem>
+                <NavigationMenuTrigger className={triggerStyles}>
+                  Industries
+                </NavigationMenuTrigger>
+                <NavigationMenuContent className="-left-1/2">
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="w-[600px] p-6 bg-popover text-popover-foreground rounded-3xl shadow-2xl border border-border"
+                  >
+                    <div className="grid grid-cols-2 gap-6">
+                      <div>
+                        <h4 className="font-bold border-b border-border pb-2 mb-3 text-sm">Education</h4>
+                        <ul className="space-y-2">
+                          {['Gyan Vihar University', 'Mount Olympus School', 'NDIM'].map(i => <li key={i} className="text-xs text-muted-foreground hover:text-foreground cursor-pointer">{i}</li>)}
+                        </ul>
+                      </div>
+                      <div>
+                        <h4 className="font-bold border-b border-border pb-2 mb-3 text-sm">Automobile</h4>
+                        <ul className="space-y-2">
+                          {['IPLTech Electric', 'Sukoon Solutions', 'Hydra Electric'].map(i => <li key={i} className="text-xs text-muted-foreground hover:text-foreground cursor-pointer">{i}</li>)}
+                        </ul>
+                      </div>
+                      <div>
+                        <h4 className="font-bold border-b border-border pb-2 mb-3 text-sm">Health & Wellness</h4>
+                        <ul className="space-y-2">
+                          {['Health Upwardly Mobile', 'Wellpro', 'Kadji Care'].map(i => <li key={i} className="text-xs text-muted-foreground hover:text-foreground cursor-pointer">{i}</li>)}
+                        </ul>
+                      </div>
+                      <div>
+                        <h4 className="font-bold border-b border-border pb-2 mb-3 text-sm">More</h4>
+                        <ul className="space-y-2">
+                          {['Dermatology', 'Jewellery', 'Business', 'Life Coach'].map(i => <li key={i} className="text-xs text-muted-foreground hover:text-foreground cursor-pointer">{i}</li>)}
+                        </ul>
+                      </div>
+                    </div>
+                    <div className="mt-6 pt-4 border-t border-border">
+                      <a href="#" className="text-sm font-bold text-primary flex items-center gap-2 group">
+                        View All Industries <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                      </a>
+                    </div>
+                  </motion.div>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
+
+              {/* CASE STUDIES */}
+              <NavigationMenuItem>
+                <NavigationMenuTrigger className={triggerStyles}>
+                  Case Studies
+                </NavigationMenuTrigger>
+                <NavigationMenuContent className="right-0 left-auto">
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="w-[350px] p-6 bg-popover text-popover-foreground rounded-3xl shadow-2xl border border-border"
+                  >
+                    <ul className="space-y-4">
+                      {[
+                        'By Industry',
+                        'By Service (SEO, PPC, CRO)',
+                        'By Outcome (10x Growth, ROI)'
+                      ].map((item) => (
+                        <li key={item}>
+                          <a href="#" className="text-sm font-medium hover:text-primary transition-colors block">{item}</a>
+                        </li>
+                      ))}
+                      <li>
+                        <a href="#" className="text-sm font-bold text-amber-500 hover:text-amber-600 transition-colors flex items-center gap-2">
+                          <Award size={16} /> Featured Case Studies
+                        </a>
+                      </li>
+                    </ul>
+                  </motion.div>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
+
+              {/* RESOURCES */}
+              <NavigationMenuItem>
+                <NavigationMenuTrigger className={triggerStyles}>
+                  Resources
+                </NavigationMenuTrigger>
+                <NavigationMenuContent className="right-0 left-auto">
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="w-[300px] p-6 bg-popover text-popover-foreground rounded-3xl shadow-2xl border border-border"
+                  >
+                    <ul className="space-y-4">
+                      {[
+                        'Blogs & Insights',
+                        'Growth Playbooks',
+                        'Free Tools / Audits',
+                        'Webinars & Reports'
+                      ].map((item) => (
+                        <li key={item}>
+                          <a href="#" className="text-sm font-medium hover:text-primary transition-colors block">{item}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </motion.div>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
+
+              {/* ABOUT */}
+              <NavigationMenuItem>
+                <NavigationMenuTrigger className={triggerStyles}>
+                  About
+                </NavigationMenuTrigger>
+                <NavigationMenuContent className="right-0 left-auto">
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="w-[300px] p-6 bg-popover text-popover-foreground rounded-3xl shadow-2xl border border-border"
+                  >
+                    <ul className="space-y-4">
+                      {[
+                        'About Us',
+                        'Careers',
+                        'Contact',
+                        'Media & Features'
+                      ].map((item) => (
+                        <li key={item}>
+                          <a href="#" className="text-sm font-medium hover:text-primary transition-colors block">{item}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </motion.div>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
+
             </NavigationMenuList>
           </NavigationMenu>
         </div>
 
         {/* Right Actions */}
-        <div className="hidden md:flex items-center gap-4">
-          {/* Toggle Theme */}
+        <div className="flex items-center gap-3 ml-4">
+          {/* Dark Mode Toggle */}
           <button
             onClick={() => setIsDark(!isDark)}
-            className="w-10 h-10 rounded-full
-           border border-white/30 dark:border-white/10
-           flex items-center justify-center
-           bg-white/60 dark:bg-black/40
-           backdrop-blur-md
-           hover:bg-white/80 dark:hover:bg-black/60
-           transition-all shadow-sm"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center hover:bg-muted transition-colors text-muted-foreground hover:text-foreground"
           >
-            {isDark ? <Sun className="w-4 h-4 text-orange-400" /> : <Moon className="w-4 h-4 text-foreground" />}
+            {isDark ? <Sun size={18} /> : <Moon size={18} />}
           </button>
 
+          <a href="#" className="hidden sm:block text-sm font-medium text-muted-foreground hover:text-foreground transition-colors mr-2">
+            Talk to an Expert
+          </a>
+
           <MagneticButton>
-            <a
-              href="#work"
-              className="relative overflow-hidden px-5 py-2.5 rounded-full text-xs font-black
-                         border border-border dark:border-white/20
-                         text-foreground dark:text-white
-                         hover:bg-black hover:text-white
-                         dark:hover:bg-white dark:hover:text-black
-                         transition-all
-                         before:absolute before:inset-0
-                         before:-translate-x-full before:bg-gradient-to-r
-                         before:from-transparent before:via-white/30 before:to-transparent
-                         before:animate-[shine_3.5s_linear_infinite]
-                         isolate before:pointer-events-none"
-            >
-              <span className="relative z-10">PORTFOLIO</span>
+            <a href="#audit" className="px-5 py-2.5 rounded-xl bg-red-600 text-white border border-red-500 font-bold text-xs sm:text-sm shadow-sm hover:bg-red-700 hover:shadow-md hover:-translate-y-0.5 transition-all active:scale-95 whitespace-nowrap flex items-center gap-2">
+              <Zap size={16} className="fill-current" /> Get Growth Audit
             </a>
           </MagneticButton>
 
-          <MagneticButton>
-            <a
-              href="#contact"
-              className="relative overflow-hidden px-6 py-2.5 rounded-full
-                         bg-gradient-to-r from-primary to-red-700
-                         text-white text-xs font-black tracking-widest
-                         shadow-lg shadow-primary/30 hover:shadow-primary/50
-                         backdrop-blur-md transition-all
-                         before:absolute before:inset-0
-                         before:-translate-x-full before:bg-gradient-to-r
-                         before:from-transparent before:via-white/40 before:to-transparent
-                         before:animate-[shine_3.5s_linear_infinite]
-                         isolate before:pointer-events-none"
-            >
-              <span className="relative z-10">GET STARTED NOW</span>
-            </a>
-          </MagneticButton>
+          {/* Mobile Toggle */}
+          <button
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            className="xl:hidden relative z-50 p-2"
+          >
+            <div className="w-6 h-5 flex flex-col justify-between">
+              <span className={`w-full h-0.5 bg-foreground rounded-full transition-all ${isMenuOpen ? "rotate-45 translate-y-2" : ""}`} />
+              <span className={`w-full h-0.5 bg-foreground rounded-full transition-all ${isMenuOpen ? "opacity-0" : ""}`} />
+              <span className={`w-full h-0.5 bg-foreground rounded-full transition-all ${isMenuOpen ? "-rotate-45 -translate-y-2.5" : ""}`} />
+            </div>
+          </button>
         </div>
-
-        {/* Mobile Toggle */}
-        <button
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className="lg:hidden relative z-50 w-10 h-10 flex flex-col items-center justify-center gap-1.5"
-        >
-          <motion.span animate={{ rotate: isMenuOpen ? 45 : 0, y: isMenuOpen ? 6.5 : 0 }} className="w-5 h-[2px] bg-slate-900 dark:bg-white" />
-          <motion.span animate={{ opacity: isMenuOpen ? 0 : 1 }} className="w-5 h-[2px] bg-slate-900 dark:bg-white" />
-          <motion.span animate={{ rotate: isMenuOpen ? -45 : 0, y: isMenuOpen ? -6.5 : 0 }} className="w-5 h-[2px] bg-slate-900 dark:bg-white" />
-        </button>
-      </nav>
+      </div>
 
       {/* Mobile Menu */}
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
-            initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }}
-            className="fixed inset-0 z-40 bg-background dark:bg-zinc-950 lg:hidden flex flex-col pt-32 px-8 gap-6 overflow-y-auto"
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="fixed inset-0 top-24 z-40 mx-4 rounded-3xl bg-background/95 backdrop-blur-xl border border-border xl:hidden flex flex-col p-6 overflow-y-auto shadow-2xl h-[calc(100vh-8rem)]"
           >
-            {['HOME', 'REVENUE & CRO', 'UX & DESIGN', 'INDUSTRIES'].map((item, i) => (
-              <motion.a
-                key={item} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.1 }}
-                onClick={() => setIsMenuOpen(false)}
-                className="text-3xl font-black text-foreground dark:text-white border-b border-border dark:border-white/5 pb-4"
-              >
-                {item}
-              </motion.a>
-            ))}
+            <nav className="flex flex-col gap-6">
+              {['Home', 'Services', 'Solutions', 'Industries', 'Case Studies', 'Resources', 'About'].map((item, i) => (
+                <motion.a
+                  key={item}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.1 }}
+                  href="#"
+                  className="text-xl sm:text-2xl font-bold flex items-center justify-between group"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  {item}
+                  <ArrowRight className="opacity-0 -translate-x-4 group-hover:translate-x-0 group-hover:opacity-100 transition-all text-primary" />
+                </motion.a>
+              ))}
+            </nav>
+            <div className="mt-auto pt-8 border-t border-border flex flex-col gap-4">
+              <button className="w-full py-4 text-center font-bold bg-red-600 hover:bg-red-700 text-white rounded-xl transition-colors">
+                Get Free Growth Audit
+              </button>
+              <button className="w-full py-4 text-center font-bold border border-border rounded-xl">
+                Talk to an Expert
+              </button>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

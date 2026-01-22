@@ -1,241 +1,281 @@
-import React, { useRef, useEffect, useState } from 'react';
-import { motion, useScroll, useTransform, useInView } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowRight, Play } from 'lucide-react';
 
-export function HeroSection() {
-  const containerRef = useRef(null);
-  const isInView = useInView(containerRef, { once: true });
+const Particles = () => {
   const [particles, setParticles] = useState([]);
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end start"],
-  });
-
-  const y = useTransform(scrollYProgress, [0, 1], [0, 200]);
-  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
-
-  // Generate floating particles
   useEffect(() => {
-    const newParticles = Array.from({ length: 30 }, (_, i) => ({
+    const count = 30;
+    const newParticles = Array.from({ length: count }).map((_, i) => ({
       id: i,
-      x: Math.random() * 100,
-      y: Math.random() * 100,
-      size: Math.random() * 4 + 1,
-      duration: Math.random() * 20 + 10,
+      left: Math.random() * 100,
+      top: Math.random() * 100,
       delay: Math.random() * 5,
+      duration: 10 + Math.random() * 10,
+      size: Math.random() > 0.5 ? 'bg-red-500' : 'bg-purple-600',
     }));
     setParticles(newParticles);
   }, []);
 
-  const titleWords = ["360°", "Marketing", "Agency"];
-
   return (
-    <section
-      ref={containerRef}
-      className="relative min-h-screen flex items-center justify-center overflow-hidden transition-colors duration-500"
-    >
-      {/* Background Video */}
-      {/* <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <iframe
-          className="absolute top-1/2 left-1/2 w-[177.78vh] h-[100vh]
-                     -translate-x-1/2 -translate-y-1/2
-                     min-w-full min-h-full"
-          src="https://www.youtube.com/embed/0MTPQ1IVMII?autoplay=1&mute=1&controls=0&loop=1&playlist=0MTPQ1IVMII&modestbranding=1&showinfo=0&rel=0"
-          title="Fabulous Media Background Video"
-          frameBorder="0"
-          allow="autoplay; fullscreen"
-          autoPlay
-          muted 
-          loop
-        />
-      </div> */}
-
-      {/* Light Mode Overlay */}
-      <div className="absolute inset-0 z-[1] bg-background dark:hidden" />
-
-      {/* Dark Mode Overlay */}
-      <div className="absolute inset-0 z-[1] hidden dark:block 
-                      bg-gradient-to-b from-black/95 via-black/85 to-black/95" />
-      {/* Animated Background Particles - Subtle contrast for both modes */}
-      <div className="absolute inset-0 z-[2]">
-        {particles.map((particle) => (
-          <motion.div
-            key={particle.id}
-            className="absolute rounded-full bg-primary/5 dark:bg-red-500/35"
-            style={{
-              left: `${particle.x}%`,
-              top: `${particle.y}%`,
-              width: `${particle.size}px`,
-              height: `${particle.size}px`,
-            }}
-            animate={{
-              y: [0, -30, 0],
-              opacity: [0.2, 0.5, 0.2],
-            }}
-            transition={{
-              duration: particle.duration,
-              delay: particle.delay,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          />
-        ))}
-      </div>
-
-      {/* Gradient Orb - Dark mode only */}
-      <motion.div
-        className="absolute inset-0 hidden dark:flex items-center justify-center z-[3]"
-        style={{ y, opacity }}
-      >
+    <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
+      {particles.map((p) => (
         <motion.div
-          className="absolute w-[600px] md:w-[800px] h-[600px] md:h-[800px] rounded-full 
-                     bg-gradient-to-r from-red-600/40 via-red-700/30 to-red-800/40
-                     blur-[120px] md:blur-[160px]"
+          key={p.id}
+          className={`absolute w-1 h-1 rounded-full opacity-10 ${p.size}`}
+          initial={{ x: 0, y: 0, opacity: 0 }}
           animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.3, 0.6, 0.3],
+            y: [0, -100],
+            x: [0, 50],
+            opacity: [0, 0.6, 0]
           }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          transition={{
+            duration: p.duration,
+            delay: p.delay,
+            repeat: Infinity,
+            ease: "linear"
+          }}
+          style={{
+            left: `${p.left}%`,
+            top: `${p.top}%`,
+          }}
         />
-      </motion.div>
+      ))}
+    </div>
+  );
+};
 
-      {/* Main Content */}
-      <motion.div
-        style={{ y: useTransform(scrollYProgress, [0, 1], [0, 100]) }}
-        className="relative z-10 container mx-auto px-6 md:px-12 text-center 
-                   text-primary dark:text-red-400"
-      >
-        {/* Award Badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          className="mb-8"
-        >
-          <span className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-primary/20 dark:border-red-600/30 bg-background/50 dark:bg-red-600/10 backdrop-blur-md shadow-sm">
-            <motion.span
-              className="w-2 h-2 rounded-full bg-primary"
-              animate={{ 
-                scale: [1, 1.3, 1], 
-                opacity: [1, 0.7, 1],
-                boxShadow: [
-                  '0 0 0 0 rgba(var(--color-primary-rgb), 0.7)',
-                  '0 0 0 8px rgba(var(--color-primary-rgb), 0)',
-                  '0 0 0 0 rgba(var(--color-primary-rgb), 0)'
-                ]
-              }}
-              transition={{ duration: 2, repeat: Infinity }}
-            />
-            <span className="text-primary dark:text-red-500 text-xs tracking-[0.3em] uppercase font-bold">
-              Award-Winning Agency
-            </span>
-          </span>
-        </motion.div>
+export function HeroSection() {
+  return (
+    <section className="relative min-h-screen w-full flex items-center bg-[#0A0A0F] pt-28 pb-12 overflow-hidden">
 
-        {/* Divider below CTA */}
-        <div className="mt-12 w-full max-w-5xl mx-auto border-t border-border dark:border-white/10" />
+      {/* Local Styles for Instant Animation */}
+      <style>{`
+        @keyframes custom-shimmer {
+          0% { background-position: 200% 0; }
+          100% { background-position: -200% 0; }
+        }
+        .animate-custom-shine {
+          background: linear-gradient(110deg, #6b7280 0%, #ffffff 50%, #6b7280 100%);
+          background-size: 200% auto;
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          animation: custom-shimmer 4s linear infinite;
+        }
+      `}</style>
 
-        {/* Main Heading - Fixed contrast for light mode */}
-        <h1 className="text-primary dark:text-red-500 text-6xl md:text-8xl lg:text-[140px] font-bold leading-[1.05] tracking-tighter mb-8 transition-colors duration-500">
-          {titleWords.map((word, index) => (
-            <div key={index} className="overflow-visible">
-              <motion.div
-                initial={{ y: "100%" }}
-                animate={isInView ? { y: 0 } : {}}
-                transition={{
-                  duration: 0.8,
-                  delay: index * 0.1,
-                  ease: [0.76, 0, 0.24, 1],
-                }}
-              >
-                {index === 0 ? (
-                  <span className="inline-block text-primary">
-                    360
-                    <motion.span
-                      className="inline-block cursor-pointer origin-center"
-                      whileHover={{ rotate: 360, transition: { duration: 0.6 } }}
+      {/* Background Grid */}
+      <div
+        className="absolute inset-0 z-0 opacity-10 pointer-events-none"
+        style={{
+          backgroundImage: 'radial-gradient(#ef4444 1px, transparent 1px)',
+          backgroundSize: '40px 40px',
+          maskImage: 'radial-gradient(circle at 50% 50%, black, transparent 80%)'
+        }}
+      />
+
+      <Particles />
+
+      <div className="container mx-auto px-6 lg:px-12 relative z-10 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+
+          {/* LEFT COLUMN (Now Right): Growth Engine (Visual) */}
+          <div className="lg:col-span-5 order-2 lg:order-2 flex justify-center">
+            <div className="relative w-full max-w-[500px] aspect-square">
+              {/* Back Glow */}
+              <div className="absolute inset-0 bg-gradient-to-br from-red-500/20 to-purple-600/20 rounded-full blur-[80px]" />
+
+              <svg viewBox="0 0 400 400" className="w-full h-full drop-shadow-2xl">
+                <defs>
+                  <linearGradient id="growth-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#ef4444" stopOpacity="0.8" />
+                    <stop offset="50%" stopColor="#8b5cf6" stopOpacity="0.8" />
+                    <stop offset="100%" stopColor="#ef4444" stopOpacity="0.8" />
+                  </linearGradient>
+                  <filter id="glow">
+                    <feGaussianBlur stdDeviation="4" result="coloredBlur" />
+                    <feMerge>
+                      <feMergeNode in="coloredBlur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
+
+                {/* Outer Ring - Rotating */}
+                <motion.g
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                  style={{ originX: "200px", originY: "200px" }}
+                >
+                  <circle cx="200" cy="200" r="150" stroke="url(#growth-grad)" strokeWidth="2" fill="none" opacity="0.3" />
+
+                  {/* Orbits */}
+                  <circle cx="350" cy="200" r="4" fill="#ef4444" filter="url(#glow)" />
+                  <circle cx="50" cy="200" r="4" fill="#8b5cf6" filter="url(#glow)" />
+                </motion.g>
+
+                {/* Inner Ring - Rotating Opposite */}
+                <motion.g
+                  animate={{ rotate: -360 }}
+                  transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+                  style={{ originX: "200px", originY: "200px" }}
+                >
+                  <circle cx="200" cy="200" r="120" stroke="url(#growth-grad)" strokeWidth="1.5" fill="none" opacity="0.2" strokeDasharray="10 5" />
+                </motion.g>
+
+                {/* Center Hub */}
+                <circle cx="200" cy="200" r="40" fill="url(#growth-grad)" opacity="0.2" filter="url(#glow)" />
+                <text x="200" y="200" textAnchor="middle" dominantBaseline="middle" fill="white" fontSize="14" fontWeight="600" style={{ fontFamily: 'Inter, sans-serif' }}>GROWTH</text>
+                <text x="200" y="215" textAnchor="middle" dominantBaseline="middle" fill="white" fontSize="11" fontWeight="400" style={{ fontFamily: 'Inter, sans-serif' }} opacity="0.6">ENGINE</text>
+
+                {/* Static Nodes */}
+                {[
+                  { l: 'SEO', x: 200, y: 80, d: 'Organic demand & intent capture', pos: 'top' },
+                  { l: 'PPC', x: 320, y: 120, d: 'Scalable paid acquisition', pos: 'top' },
+                  { l: 'CRO', x: 280, y: 280, d: 'Turning traffic into customers', pos: 'bottom' },
+                  { l: 'CONVERT', x: 120, y: 280, d: 'Funnel & journey optimization', pos: 'bottom' },
+                  { l: 'REVENUE', x: 80, y: 120, d: 'Measurable business growth', pos: 'top' },
+                ].map((node, i) => (
+                  <g
+                    key={i}
+                    transform={`translate(${node.x}, ${node.y})`}
+                    className="group cursor-pointer"
+                  >
+                    <circle
+                      r="30"
+                      fill="#0A0A0F"
+                      stroke="url(#growth-grad)"
+                      strokeWidth="2"
+                      filter="url(#glow)"
+                      className="transition-transform duration-300 group-hover:scale-110"
+                    />
+
+                    <text
+                      y="5"
+                      textAnchor="middle"
+                      fill="white"
+                      fontSize="10"
+                      fontWeight="600"
+                      style={{ fontFamily: 'Inter, sans-serif' }}
                     >
-                      °
-                    </motion.span>
-                  </span>
-                ) : index === 1 ? (
-                  <span className="inline-block text-white">
-                    {word}
-                  </span>
-                ) : (
-                  <span className="inline-block">{word}</span>
-                )}
-              </motion.div>
-            </div>
-          ))}
-        </h1>
+                      {node.l}
+                    </text>
 
-        {/* Subtitle */}
-        <motion.p
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.5 }}
-          className="text-primary/90 dark:text-red-400 text-xl md:text-2xl font-light mb-4 transition-colors duration-500"
-        >
-          Driving Growth & ROI Since 2008
-        </motion.p>
+                    {/* Tooltip */}
+                    <g className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-out">
+                      <g transform={node.pos === 'bottom' ? 'translate(0,62)' : 'translate(0,-62)'}>
+                        <rect
+                          x="-70"
+                          y={node.pos === 'bottom' ? '0' : '-18'}
+                          rx="10"
+                          ry="10"
+                          width="140"
+                          height="32"
+                          fill="#0B0B0F"
+                          stroke="url(#growth-grad)"
+                          strokeWidth="1"
+                          filter="url(#glow)"
+                        />
+                        <text
+                          x="0"
+                          y={node.pos === 'bottom' ? '22' : '3'}
+                          textAnchor="middle"
+                          fill="#E5E7EB"
+                          fontSize="10"
+                          fontWeight="500"
+                          style={{ fontFamily: 'Inter, sans-serif' }}
+                        >
+                          {node.d}
+                        </text>
+                      </g>
+                    </g>
+                  </g>
+                ))}
 
-        {/* Scroll Indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.8, delay: 0.7 }}
-          className="mb-12"
-        >
-          <span className="text-primary text-xs tracking-[0.3em] uppercase transition-colors duration-500">Scroll</span>
-        </motion.div>
-
-        {/* CTA Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.8 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-6"
-        >
-          {/* Primary CTA - Switches style for Light Mode */}
-          <button className="group relative px-10 py-4 rounded-full font-bold overflow-hidden bg-primary dark:bg-gradient-to-r dark:from-red-600 dark:to-red-800 text-white shadow-xl shadow-border dark:shadow-primary/30 transition-all duration-300 flex items-center gap-3 active:scale-95">
-            <span className="relative z-10">View Our Work</span>
-            <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
-          </button>
-
-          {/* Secondary CTA */}
-          <button className="px-10 py-4 rounded-full font-bold border border-border dark:border-gray-700 bg-background dark:bg-transparent text-foreground dark:text-white hover:bg-muted dark:hover:bg-white dark:hover:text-black transition-all duration-300 active:scale-95">
-            Get Started
-          </button>
-        </motion.div>
-      </motion.div>
-
-      {/* Bottom Stats */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 1 }}
-          className="absolute bottom-12 left-0 right-0 z-10"
-        >
-          
-          <div className="container mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between items-center gap-6 md:gap-0 pt-8">
-            <div className="text-muted-foreground dark:text-red-400 text-sm tracking-wider font-medium transition-colors duration-500">
-              INDIA • US • UK • CANADA • UAE
-            </div>
-            <div className="flex gap-12">
-              <div className="text-right">
-                <div className="text-foreground dark:text-red-500 text-4xl font-bold transition-colors duration-500">17+</div>
-                <div className="text-muted-foreground dark:text-gray-500 text-xs tracking-wider font-bold transition-colors duration-500">YEARS</div>
-              </div>
-              <div className="text-right">
-                <div className="text-primary dark:text-red-500 text-4xl font-bold transition-colors duration-500">500+</div>
-                <div className="text-muted-foreground dark:text-gray-500 text-xs tracking-wider font-bold transition-colors duration-500">PROJECTS</div>
-              </div>
+                {/* Connecting Lines */}
+                <line x1="200" y1="110" x2="200" y2="160" stroke="url(#growth-grad)" strokeWidth="1" opacity="0.3" />
+                <line x1="290" y1="140" x2="240" y2="180" stroke="url(#growth-grad)" strokeWidth="1" opacity="0.3" />
+                <line x1="260" y1="260" x2="220" y2="230" stroke="url(#growth-grad)" strokeWidth="1" opacity="0.3" />
+                <line x1="140" y1="260" x2="180" y2="230" stroke="url(#growth-grad)" strokeWidth="1" opacity="0.3" />
+                <line x1="110" y1="140" x2="160" y2="180" stroke="url(#growth-grad)" strokeWidth="1" opacity="0.3" />
+              </svg>
             </div>
           </div>
-        </motion.div>
+
+          {/* RIGHT COLUMN (Now Left): Typography (Text) */}
+          <div className="lg:col-span-7 order-1 lg:order-1 flex flex-col gap-6 text-left">
+
+            {/* Trust Badge */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="flex items-center gap-3"
+            >
+              <span className="px-4 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-mono uppercase tracking-widest font-medium">
+                17+ Years | 1000+ Brands | 3.2x Avg ROI
+              </span>
+            </motion.div>
+
+            {/* Shining Title */}
+            <motion.h1
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="text-5xl md:text-7xl lg:text-[6rem] leading-[0.9] font-bold tracking-tighter text-white font-sans"
+            >
+              <div className="flex flex-col items-start gap-2">
+                <span className="animate-custom-shine">
+                  YOUR 360°
+                </span>
+                <span className="animate-custom-shine pl-0 lg:pl-[20%]">
+                  GROWTH
+                </span>
+                <span className="animate-custom-shine">
+                  AGENCY
+                </span>
+              </div>
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              className="mt-4 max-w-xl font-light text-lg md:text-xl leading-relaxed text-neutral-300"
+            >
+              Integrated growth across performance marketing, SEO, CRO, and revenue optimization — built to scale predictable, measurable results.
+            </motion.p>
+
+            {/* Buttons */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.6 }}
+              className="mt-6 flex flex-wrap gap-4"
+            >
+              <button className="relative px-8 py-4 rounded-xl bg-red-600 text-white text-base font-semibold tracking-tight hover:scale-105 hover:bg-red-700 transition-all shadow-[0_0_30px_rgba(220,38,38,0.4)] flex items-center gap-2">
+                Get Free Growth Audit <ArrowRight size={18} />
+              </button>
+              <button className="px-8 py-4 rounded-xl border border-white/20 text-white text-base font-medium hover:bg-white/5 hover:border-white/40 transition-all flex items-center gap-2">
+                View Case Studies
+              </button>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1, duration: 0.6 }}
+              className="mt-10 flex items-center gap-2 text-neutral-400 text-sm uppercase tracking-widest"
+            >
+              <span className="animate-bounce">↓</span>
+              <span>How We Drive Growth</span>
+            </motion.div>
+
+          </div>
+
+        </div>
+      </div>
     </section>
   );
 }

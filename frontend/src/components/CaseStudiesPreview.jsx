@@ -36,7 +36,7 @@ const caseStudies = [
 
 export default function CaseStudiesPreview() {
     return (
-        <section className="py-32 bg-background dark:bg-[#0F0F0F] relative overflow-hidden">
+        <section className="py-32 bg-background relative overflow-hidden">
             <div className="max-w-7xl mx-auto px-6 lg:px-8">
                 {/* Section Header */}
                 <motion.div
@@ -49,17 +49,17 @@ export default function CaseStudiesPreview() {
                         <span className="text-primary text-sm font-medium tracking-wider uppercase mb-4 block">
                             Case Studies
                         </span>
-                        <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground dark:text-white">
+                        <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground">
                             Results That<br />
-                            <span className="bg-gradient-to-r from-primary to-red-800 bg-clip-text text-transparent">
+                            <span className="text-primary">
                                 Speak Volumes
                             </span>
                         </h2>
                     </div>
                     <Link to={'/case-studies'}>
-                        <Button 
-                            variant="outline" 
-                            className="border-border dark:border-white/20 text-foreground dark:text-white hover:bg-muted dark:hover:bg-white/5 rounded-full"
+                        <Button
+                            variant="outline"
+                            className="border-border dark:border-white/20 text-foreground hover:bg-muted dark:hover:bg-white/5 rounded-full"
                         >
                             View All Cases
                             <ArrowUpRight className="ml-2 w-4 h-4" />
@@ -78,7 +78,7 @@ export default function CaseStudiesPreview() {
                             transition={{ delay: idx * 0.15 }}
                         >
                             <Link to={'/case-studies'}>
-                                <div className="group relative bg-card dark:bg-[#141414] rounded-3xl overflow-hidden border border-border dark:border-white/5 hover:border-primary/50 dark:hover:border-white/10 transition-all duration-500">
+                                <div className="group relative bg-card rounded-3xl overflow-hidden border border-border dark:border-white/10 hover:border-primary/50 transition-all duration-500">
                                     {/* Image */}
                                     <div className="relative h-64 overflow-hidden">
                                         <img
@@ -86,11 +86,11 @@ export default function CaseStudiesPreview() {
                                             alt={study.title}
                                             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                                         />
-                                        <div className="absolute inset-0 bg-gradient-to-t from-card dark:from-[#141414] to-transparent" />
-                                        
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+
                                         {/* Category Badge */}
                                         <div className="absolute top-4 left-4">
-                                            <span 
+                                            <span
                                                 className="px-3 py-1 text-xs font-medium text-white rounded-full"
                                                 style={{ backgroundColor: `${study.color}30`, border: `1px solid ${study.color}50` }}
                                             >

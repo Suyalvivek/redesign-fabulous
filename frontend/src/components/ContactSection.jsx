@@ -27,25 +27,25 @@ export function ContactSection() {
   // Improved class handling for light/dark mode inputs
   const inputClasses = (field) =>
     `w-full px-4 py-4 border rounded-xl focus:outline-none transition-all duration-300
-     bg-white dark:bg-[#0f0f0f] 
+     bg-white dark:bg-secondary 
      text-gray-900 dark:text-white
-     placeholder-gray-400 dark:placeholder-gray-600
-     ${focusedField === field 
-        ? "border-red-600 ring-2 ring-red-600/10 shadow-lg" 
-        : "border-gray-200 dark:border-white/10 hover:border-red-500/50"
-     }`;
+     placeholder-gray-400 dark:placeholder-gray-500
+     ${focusedField === field
+      ? "border-primary ring-2 ring-primary/10 shadow-lg"
+      : "border-gray-200 dark:border-white/10 hover:border-primary/50"
+    }`;
 
   return (
-    <section 
-      id="contact" 
-      ref={containerRef} 
-      className="py-32 relative overflow-hidden bg-white dark:bg-[#0a0a0a] transition-colors duration-300"
+    <section
+      id="contact"
+      ref={containerRef}
+      className="py-32 relative overflow-hidden bg-background transition-colors duration-300"
     >
       {/* Subtle background glow - consistent brand red but lower opacity in light mode */}
       <motion.div
         className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full blur-[120px] pointer-events-none"
-        style={{ 
-          background: 'radial-gradient(circle, rgba(220, 38, 38, 0.15) 0%, transparent 70%)' 
+        style={{
+          background: 'radial-gradient(circle, rgba(220, 38, 38, 0.15) 0%, transparent 70%)'
         }}
         animate={{
           scale: [1, 1.1, 1],
@@ -56,7 +56,7 @@ export function ContactSection() {
 
       <div className="container mx-auto px-6 md:px-12 relative z-10">
         <div className="grid md:grid-cols-2 gap-16 lg:gap-24">
-          
+
           {/* Left Content */}
           <div>
             <motion.p

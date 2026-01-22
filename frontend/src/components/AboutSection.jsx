@@ -12,7 +12,7 @@ const stats = [
   { value: 5, suffix: "", label: "Global Offices" },
 ];
 
-export  function AboutSection() {
+export function AboutSection() {
   const containerRef = useRef(null);
   const isInView = useInView(containerRef, { once: true, margin: "-100px" });
 
@@ -24,7 +24,7 @@ export  function AboutSection() {
   const y = useTransform(scrollYProgress, [0, 1], [100, -100]);
 
   return (
-    <section id="about" ref={containerRef} className="py-32 relative overflow-hidden">
+    <section id="about" ref={containerRef} className="py-32 relative overflow-hidden bg-background">
       <div className="absolute inset-0 noise-overlay" />
 
       <div className="container mx-auto px-6 md:px-12">
@@ -34,13 +34,12 @@ export  function AboutSection() {
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              className="text-sm tracking-[0.3em] uppercase mb-4"
-              style={{ color: 'var(--primary)' }}
+              className="text-sm tracking-[0.3em] uppercase mb-4 text-primary"
             >
               About Us
             </motion.p>
 
-            <RevealText className="text-4xl md:text-5xl font-bold tracking-tight mb-6 text-foreground dark:text-white">
+            <RevealText className="text-4xl md:text-5xl font-bold tracking-tight mb-6 text-foreground">
               Marketing that drives ROI
             </RevealText>
 
@@ -73,7 +72,7 @@ export  function AboutSection() {
             >
               <span className="relative">
                 Work with us
-                <span 
+                <span
                   className="absolute -bottom-1 left-0 w-full h-[1px] scale-x-0 group-hover:scale-x-100 transition-transform origin-left"
                   style={{ background: 'var(--primary)' }}
                 />
@@ -104,7 +103,7 @@ export  function AboutSection() {
                   boxShadow: "0 0 30px var(--primary-shadow-dark)",
                 }}
                 className="relative p-6 rounded-2xl border transition-all duration-300 cursor-pointer group"
-                style={{ 
+                style={{
                   background: 'var(--card)',
                   borderColor: 'var(--border)'
                 }}
@@ -135,7 +134,7 @@ export  function AboutSection() {
       </div>
 
       {/* Parallax Gallery */}
-      <ParallaxGallery />
+
     </section>
   );
 }
