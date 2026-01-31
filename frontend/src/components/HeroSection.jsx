@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { ArrowRight, Play } from 'lucide-react';
 
 const Particles = () => {
@@ -48,7 +49,7 @@ const Particles = () => {
 
 export function HeroSection() {
   return (
-    <section className="relative min-h-screen w-full flex items-center bg-[#0A0A0F] pt-28 pb-12 overflow-hidden">
+    <section className="relative min-h-screen w-full flex items-center bg-background pt-28 pb-12 overflow-hidden transition-colors duration-300">
 
       {/* Local Styles for Instant Animation */}
       <style>{`
@@ -57,7 +58,7 @@ export function HeroSection() {
           100% { background-position: -200% 0; }
         }
         .animate-custom-shine {
-          background: linear-gradient(110deg, #6b7280 0%, #ffffff 50%, #6b7280 100%);
+          background: linear-gradient(110deg, #6b7280 0%, var(--foreground) 50%, #6b7280 100%);
           background-size: 200% auto;
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
@@ -69,7 +70,7 @@ export function HeroSection() {
       <div
         className="absolute inset-0 z-0 opacity-10 pointer-events-none"
         style={{
-          backgroundImage: 'radial-gradient(#ef4444 1px, transparent 1px)',
+          backgroundImage: 'radial-gradient(var(--foreground) 1px, transparent 1px)',
           backgroundSize: '40px 40px',
           maskImage: 'radial-gradient(circle at 50% 50%, black, transparent 80%)'
         }}
@@ -144,17 +145,13 @@ export function HeroSection() {
                   >
                     <circle
                       r="30"
-                      fill="#0A0A0F"
-                      stroke="url(#growth-grad)"
-                      strokeWidth="2"
-                      filter="url(#glow)"
-                      className="transition-transform duration-300 group-hover:scale-110"
+                      className="fill-background stroke-[url(#growth-grad)] stroke-2 filter-[url(#glow)] transition-transform duration-300 group-hover:scale-110"
                     />
 
                     <text
                       y="5"
                       textAnchor="middle"
-                      fill="white"
+                      className="fill-foreground"
                       fontSize="10"
                       fontWeight="600"
                       style={{ fontFamily: 'Inter, sans-serif' }}
@@ -172,10 +169,7 @@ export function HeroSection() {
                           ry="10"
                           width="140"
                           height="32"
-                          fill="#0B0B0F"
-                          stroke="url(#growth-grad)"
-                          strokeWidth="1"
-                          filter="url(#glow)"
+                          className="fill-card stroke-[url(#growth-grad)] stroke-1 filter-[url(#glow)]"
                         />
                         <text
                           x="0"
@@ -213,9 +207,8 @@ export function HeroSection() {
               transition={{ duration: 0.6 }}
               className="flex items-center gap-3"
             >
-              <span className="px-4 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-mono uppercase tracking-widest font-medium">
-                17+ Years | 1000+ Brands | 3.2x Avg ROI
-              </span>
+              <span className="px-4 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 text-red-500 text-xs font-mono uppercase tracking-widest font-medium">
+                17+ Years | 1000+ Brands | 3.2x Avg ROI</span>
             </motion.div>
 
             {/* Shining Title */}
@@ -223,7 +216,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-5xl md:text-7xl lg:text-[6rem] leading-[0.9] font-bold tracking-tighter text-white font-sans"
+              className="text-5xl md:text-7xl lg:text-[6rem] leading-[0.9] font-bold tracking-tighter text-foreground font-sans"
             >
               <div className="flex flex-col items-start gap-2">
                 <span className="animate-custom-shine">
@@ -242,7 +235,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
-              className="mt-4 max-w-xl font-light text-lg md:text-xl leading-relaxed text-neutral-300"
+              className="mt-4 max-w-xl font-light text-lg md:text-xl leading-relaxed text-muted-foreground"
             >
               Integrated growth across performance marketing, SEO, CRO, and revenue optimization — built to scale predictable, measurable results.
             </motion.p>
@@ -254,19 +247,19 @@ export function HeroSection() {
               transition={{ duration: 0.8, delay: 0.6 }}
               className="mt-6 flex flex-wrap gap-4"
             >
-              <button className="relative px-8 py-4 rounded-xl bg-red-600 text-white text-base font-semibold tracking-tight hover:scale-105 hover:bg-red-700 transition-all shadow-[0_0_30px_rgba(220,38,38,0.4)] flex items-center gap-2">
+              <Link to="/#contact" className="relative px-8 py-4 rounded-xl bg-red-600 text-white text-base font-semibold tracking-tight hover:scale-105 hover:bg-red-700 transition-all shadow-[0_0_30px_rgba(220,38,38,0.4)] flex items-center gap-2">
                 Get Free Growth Audit <ArrowRight size={18} />
-              </button>
-              <button className="px-8 py-4 rounded-xl border border-white/20 text-white text-base font-medium hover:bg-white/5 hover:border-white/40 transition-all flex items-center gap-2">
+              </Link>
+              <Link to="/case-studies" className="px-8 py-4 rounded-xl border border-input text-foreground text-base font-medium hover:bg-accent hover:border-accent-foreground/40 transition-all flex items-center gap-2">
                 View Case Studies
-              </button>
+              </Link>
             </motion.div>
 
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 1, duration: 0.6 }}
-              className="mt-10 flex items-center gap-2 text-neutral-400 text-sm uppercase tracking-widest"
+              className="mt-10 flex items-center gap-2 text-muted-foreground text-sm uppercase tracking-widest"
             >
               <span className="animate-bounce">↓</span>
               <span>How We Drive Growth</span>

@@ -12,12 +12,29 @@ export function ContactSection() {
     company: "",
     message: "",
   });
+  const [errors, setErrors] = useState({});
   const [focusedField, setFocusedField] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
+  const validate = () => {
+    const newErrors = {};
+    if (!formState.name.trim()) newErrors.name = "Name is required";
+    if (!formState.email.trim()) {
+      newErrors.email = "Email is required";
+    } else if (!/\S+@\S+\.\S+/.test(formState.email)) {
+      newErrors.email = "Email is invalid";
+    }
+    if (!formState.message.trim()) newErrors.message = "Message is required";
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!validate()) return;
+
     setIsSubmitting(true);
     await new Promise((resolve) => setTimeout(resolve, 1500));
     setIsSubmitting(false);
@@ -28,11 +45,13 @@ export function ContactSection() {
   const inputClasses = (field) =>
     `w-full px-4 py-4 border rounded-xl focus:outline-none transition-all duration-300
      bg-white dark:bg-secondary 
-     text-gray-900 dark:text-white
-     placeholder-gray-400 dark:placeholder-gray-500
-     ${focusedField === field
-      ? "border-primary ring-2 ring-primary/10 shadow-lg"
-      : "border-gray-200 dark:border-white/10 hover:border-primary/50"
+     text-foreground dark:text-white
+     placeholder-muted-foreground
+     ${errors[field]
+      ? "border-red-500 ring-2 ring-red-500/10 focus:border-red-500"
+      : focusedField === field
+        ? "border-primary ring-2 ring-primary/10 shadow-lg"
+        : "border-border dark:border-white/10 hover:border-primary/50"
     }`;
 
   return (
@@ -67,7 +86,7 @@ export function ContactSection() {
               Get In Touch
             </motion.p>
 
-            <RevealText className="text-4xl md:text-6xl font-black tracking-tighter mb-6 text-gray-900 dark:text-white leading-tight">
+            <RevealText className="text-4xl md:text-6xl font-black tracking-tighter mb-6 text-foreground leading-tight">
               Let's create <br />something great
             </RevealText>
 
@@ -75,7 +94,7 @@ export function ContactSection() {
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.2 }}
-              className="text-gray-600 dark:text-gray-400 text-lg mb-12 max-w-md leading-relaxed"
+              className="text-muted-foreground text-lg mb-12 max-w-md leading-relaxed"
             >
               Ready to transform your brand? We'd love to hear about your project. Let's start a conversation.
             </motion.p>
@@ -92,13 +111,13 @@ export function ContactSection() {
               ].map((item) => (
                 <motion.div
                   key={item.label}
-                  className="group p-6 -ml-6 rounded-2xl transition-all duration-300 hover:bg-gray-50 dark:hover:bg-white/5"
+                  className="group p-6 -ml-6 rounded-2xl transition-all duration-300 hover:bg-muted dark:hover:bg-white/5"
                   whileHover={{ x: 10 }}
                 >
-                  <p className="text-gray-400 dark:text-gray-500 text-xs font-bold uppercase tracking-widest mb-1">{item.label}</p>
+                  <p className="text-muted-foreground text-xs font-bold uppercase tracking-widest mb-1">{item.label}</p>
                   <a
                     href={item.href}
-                    className="text-xl font-medium text-gray-900 dark:text-white hover:text-red-600 dark:hover:text-red-500 transition-colors flex items-center gap-3"
+                    className="text-xl font-medium text-foreground hover:text-red-600 dark:hover:text-red-500 transition-colors flex items-center gap-3"
                   >
                     {item.value}
                     <svg className="w-5 h-5 opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -109,7 +128,7 @@ export function ContactSection() {
               ))}
 
               <div className="p-6 -ml-6">
-                <p className="text-gray-400 dark:text-gray-500 text-xs font-bold uppercase tracking-widest mb-4">Locations</p>
+                <p className="text-muted-foreground text-xs font-bold uppercase tracking-widest mb-4">Locations</p>
                 <div className="flex flex-wrap gap-2">
                   {["India", "US", "UK", "Canada", "UAE"].map((location, i) => (
                     <motion.span
@@ -117,7 +136,7 @@ export function ContactSection() {
                       initial={{ opacity: 0, scale: 0.8 }}
                       animate={isInView ? { opacity: 1, scale: 1 } : {}}
                       transition={{ delay: 0.4 + i * 0.1 }}
-                      className="px-4 py-1.5 text-xs font-semibold border border-gray-200 dark:border-white/10 rounded-full text-gray-600 dark:text-gray-400 hover:border-red-600 hover:text-red-600 transition-colors cursor-default"
+                      className="px-4 py-1.5 text-xs font-semibold border border-border rounded-full text-muted-foreground hover:border-red-600 hover:text-red-600 transition-colors cursor-default"
                     >
                       {location}
                     </motion.span>
@@ -132,7 +151,7 @@ export function ContactSection() {
             initial={{ opacity: 0, y: 40 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.4 }}
-            className="bg-gray-50/50 dark:bg-white/[0.02] p-8 md:p-10 rounded-3xl border border-gray-100 dark:border-white/5"
+            className="bg-card/50 p-8 md:p-10 rounded-3xl border border-border"
           >
             <AnimatePresence mode="wait">
               {isSubmitted ? (
@@ -147,42 +166,54 @@ export function ContactSection() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <h3 className="text-2xl font-bold mb-2 text-gray-900 dark:text-white">Message Sent!</h3>
-                  <p className="text-gray-500 dark:text-gray-400">We'll get back to you within 24 hours.</p>
+                  <h3 className="text-2xl font-bold mb-2 text-foreground">Message Sent!</h3>
+                  <p className="text-muted-foreground">We'll get back to you within 24 hours.</p>
+                  <button
+                    onClick={() => setIsSubmitted(false)}
+                    className="mt-8 text-sm font-bold text-red-600 hover:text-red-700 transition-colors"
+                  >
+                    Send another message
+                  </button>
                 </motion.div>
               ) : (
-                <motion.form key="form" onSubmit={handleSubmit} className="space-y-5">
+                <motion.form key="form" onSubmit={handleSubmit} className="space-y-5" noValidate>
                   <div className="grid md:grid-cols-2 gap-5">
                     <div className="space-y-2">
-                      <label className="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 ml-1">Name</label>
+                      <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground ml-1">Name</label>
                       <input
                         type="text"
                         value={formState.name}
-                        onChange={(e) => setFormState({ ...formState, name: e.target.value })}
+                        onChange={(e) => {
+                          setFormState({ ...formState, name: e.target.value });
+                          if (errors.name) setErrors({ ...errors, name: null });
+                        }}
                         onFocus={() => setFocusedField("name")}
                         onBlur={() => setFocusedField(null)}
                         className={inputClasses("name")}
                         placeholder="John Doe"
-                        required
                       />
+                      {errors.name && <p className="text-red-500 text-[10px] font-bold uppercase tracking-wider ml-1">{errors.name}</p>}
                     </div>
                     <div className="space-y-2">
-                      <label className="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 ml-1">Email</label>
+                      <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground ml-1">Email</label>
                       <input
                         type="email"
                         value={formState.email}
-                        onChange={(e) => setFormState({ ...formState, email: e.target.value })}
+                        onChange={(e) => {
+                          setFormState({ ...formState, email: e.target.value });
+                          if (errors.email) setErrors({ ...errors, email: null });
+                        }}
                         onFocus={() => setFocusedField("email")}
                         onBlur={() => setFocusedField(null)}
                         className={inputClasses("email")}
                         placeholder="john@example.com"
-                        required
                       />
+                      {errors.email && <p className="text-red-500 text-[10px] font-bold uppercase tracking-wider ml-1">{errors.email}</p>}
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 ml-1">Company</label>
+                    <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground ml-1">Company</label>
                     <input
                       type="text"
                       value={formState.company}
@@ -195,17 +226,20 @@ export function ContactSection() {
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 ml-1">Message</label>
+                    <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground ml-1">Message</label>
                     <textarea
                       value={formState.message}
-                      onChange={(e) => setFormState({ ...formState, message: e.target.value })}
+                      onChange={(e) => {
+                        setFormState({ ...formState, message: e.target.value });
+                        if (errors.message) setErrors({ ...errors, message: null });
+                      }}
                       onFocus={() => setFocusedField("message")}
                       onBlur={() => setFocusedField(null)}
                       rows={4}
                       className={`${inputClasses("message")} resize-none`}
                       placeholder="Tell us about your project..."
-                      required
                     />
+                    {errors.message && <p className="text-red-500 text-[10px] font-bold uppercase tracking-wider ml-1">{errors.message}</p>}
                   </div>
 
                   <MagneticButton className="w-full pt-4">

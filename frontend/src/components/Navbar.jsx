@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Link } from "react-router-dom";
 import { MagneticButton } from "./MagneticButton";
-import { Sun, Moon, ArrowRight, Globe, Shield, Zap, Layout, BarChart, Users, Laptop, Smartphone, Search, MapPin, Database, Award } from "lucide-react";
+import { Sun, Moon, ArrowRight, Zap, Award } from "lucide-react";
+import { NAV_LINKS } from "../data/navigation";
+import { slugify } from "../utils/slugify";
 
 import {
   NavigationMenu,
@@ -48,13 +51,13 @@ export function Navbar({ isDark, setIsDark }) {
           }`}
       >
         {/* Logo */}
-        <a href="/" className="relative z-20 flex items-center gap-2 group mr-8">
+        <Link to="/" className="relative z-20 flex items-center gap-2 group mr-8">
           <img
             src="/images/fab-logo.webp"
             alt="Fabulous Media"
             className="h-8 w-auto object-contain drop-shadow-sm dark:brightness-110"
           />
-        </a>
+        </Link>
 
         {/* Desktop Navigation */}
         <div className="hidden xl:flex items-center flex-1 justify-center">
@@ -63,15 +66,15 @@ export function Navbar({ isDark, setIsDark }) {
 
               {/* HOME */}
               <NavigationMenuItem>
-                <a href="/" className={triggerStyles}>
+                <Link to="/" className={triggerStyles}>
                   Home
-                </a>
+                </Link>
               </NavigationMenuItem>
 
               {/* SERVICES */}
               <NavigationMenuItem>
                 <NavigationMenuTrigger className={triggerStyles}>
-                  Services
+                  <Link to="/services">Services</Link>
                 </NavigationMenuTrigger>
                 <NavigationMenuContent className="-left-1/3">
                   <motion.div
@@ -79,53 +82,34 @@ export function Navbar({ isDark, setIsDark }) {
                     animate={{ opacity: 1, y: 0 }}
                     className="w-[1000px] p-8 bg-popover text-popover-foreground rounded-3xl shadow-2xl border border-border grid grid-cols-4 gap-8"
                   >
-                    {/* Column 1 */}
-                    <div className="space-y-4">
-                      <h4 className="font-bold text-sm tracking-wider uppercase text-primary border-b border-border pb-2">Growth Marketing</h4>
-                      <ul className="space-y-3">
-                        {['Performance Marketing (PPC, Paid Ads)', 'SEO & Organic Growth', 'Social Media Marketing', 'Influencer Marketing'].map((item) => (
-                          <li key={item}>
-                            <a href="#" className="text-sm hover:text-primary transition-colors block leading-tight">{item}</a>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    {/* Column 2 */}
-                    <div className="space-y-4">
-                      <h4 className="font-bold text-sm tracking-wider uppercase text-primary border-b border-border pb-2">Conversion & CRO</h4>
-                      <ul className="space-y-3">
-                        {['Conversion Rate Optimization (CRO)', 'Landing Pages & Funnels', 'Buyer Persona & Journey Mapping', 'A/B Testing & Analytics'].map((item) => (
-                          <li key={item}>
-                            <a href="#" className="text-sm hover:text-primary transition-colors block leading-tight">{item}</a>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    {/* Column 3 */}
-                    <div className="space-y-4">
-                      <h4 className="font-bold text-sm tracking-wider uppercase text-primary border-b border-border pb-2">Content & Brand</h4>
-                      <ul className="space-y-3">
-                        {['Content Marketing', 'Video & Short-Form Content', 'Digital PR & Reputation Management', 'Branding & Visual Identity'].map((item) => (
-                          <li key={item}>
-                            <a href="#" className="text-sm hover:text-primary transition-colors block leading-tight">{item}</a>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    {/* Column 4 */}
-                    <div className="space-y-4">
-                      <h4 className="font-bold text-sm tracking-wider uppercase text-primary border-b border-border pb-2">UX & Technology</h4>
-                      <ul className="space-y-3">
-                        {['UI/UX Design', 'Website & Landing Page Design', 'Web Development', 'Marketing Automation & Chatbots'].map((item) => (
-                          <li key={item}>
-                            <a href="#" className="text-sm hover:text-primary transition-colors block leading-tight">{item}</a>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                    {Object.entries(NAV_LINKS.SERVICES).map(([key, section]) => (
+                      <div key={key} className="space-y-4">
+                        <Link to={`/services/${slugify(section.title)}`} className="block group/image overflow-hidden rounded-xl">
+                          <img
+                            src={section.image}
+                            alt={section.title}
+                            className="w-full h-32 object-cover transition-transform duration-500 group-hover/image:scale-105"
+                          />
+                        </Link>
+                        <h4 className="font-bold text-sm tracking-wider uppercase text-primary border-b border-border pb-2">
+                          <Link to={`/services/${slugify(section.title)}`}>
+                            {section.title}
+                          </Link>
+                        </h4>
+                        <ul className="space-y-3">
+                          {section.items.map((item) => (
+                            <li key={item}>
+                              <Link
+                                to={`/services/${slugify(item)}`}
+                                className="text-sm hover:text-primary transition-colors block leading-tight"
+                              >
+                                {item}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
                   </motion.div>
                 </NavigationMenuContent>
               </NavigationMenuItem>
@@ -133,25 +117,30 @@ export function Navbar({ isDark, setIsDark }) {
               {/* SOLUTIONS */}
               <NavigationMenuItem>
                 <NavigationMenuTrigger className={triggerStyles}>
-                  Solutions
+                  <Link to="/solutions">Solutions</Link>
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="w-[300px] p-6 bg-popover text-popover-foreground rounded-3xl shadow-2xl border border-border"
+                    className="w-[500px] p-6 bg-popover text-popover-foreground rounded-3xl shadow-2xl border border-border flex gap-6"
                   >
-                    <ul className="space-y-4">
-                      {[
-                        'Lead Generation for Businesses',
-                        'E-commerce Growth',
-                        'Startup Growth & Go-To-Market',
-                        'B2B Demand Generation',
-                        'Local Business Growth',
-                        'Personal Brand Growth'
-                      ].map((item) => (
+                    <div className="w-1/3">
+                      <img
+                        src={NAV_LINKS.SOLUTIONS.image}
+                        alt="Solutions"
+                        className="w-full h-full object-cover rounded-xl"
+                      />
+                    </div>
+                    <ul className="space-y-4 flex-1">
+                      {NAV_LINKS.SOLUTIONS.items.map((item) => (
                         <li key={item}>
-                          <a href="#" className="text-sm font-medium hover:text-primary transition-colors block">{item}</a>
+                          <Link
+                            to={`/solutions/${slugify(item)}`}
+                            className="text-sm font-medium hover:text-primary transition-colors block"
+                          >
+                            {item}
+                          </Link>
                         </li>
                       ))}
                     </ul>
@@ -162,44 +151,47 @@ export function Navbar({ isDark, setIsDark }) {
               {/* INDUSTRIES */}
               <NavigationMenuItem>
                 <NavigationMenuTrigger className={triggerStyles}>
-                  Industries
+                  <Link to="/industries">Industries</Link>
                 </NavigationMenuTrigger>
                 <NavigationMenuContent className="-left-1/2">
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="w-[600px] p-6 bg-popover text-popover-foreground rounded-3xl shadow-2xl border border-border"
+                    className="w-[800px] p-6 bg-popover text-popover-foreground rounded-3xl shadow-2xl border border-border"
                   >
-                    <div className="grid grid-cols-2 gap-6">
-                      <div>
-                        <h4 className="font-bold border-b border-border pb-2 mb-3 text-sm">Education</h4>
-                        <ul className="space-y-2">
-                          {['Gyan Vihar University', 'Mount Olympus School', 'NDIM'].map(i => <li key={i} className="text-xs text-muted-foreground hover:text-foreground cursor-pointer">{i}</li>)}
-                        </ul>
+                    <div className="flex gap-8">
+                      <div className="w-1/3">
+                        <img
+                          src={NAV_LINKS.INDUSTRIES.image}
+                          alt="Industries"
+                          className="w-full h-64 object-cover rounded-xl mb-4"
+                        />
+                        <h3 className="font-bold text-lg mb-2">Industries We Serve</h3>
+                        <p className="text-sm text-muted-foreground">Tailored strategies for every sector.</p>
                       </div>
-                      <div>
-                        <h4 className="font-bold border-b border-border pb-2 mb-3 text-sm">Automobile</h4>
-                        <ul className="space-y-2">
-                          {['IPLTech Electric', 'Sukoon Solutions', 'Hydra Electric'].map(i => <li key={i} className="text-xs text-muted-foreground hover:text-foreground cursor-pointer">{i}</li>)}
-                        </ul>
-                      </div>
-                      <div>
-                        <h4 className="font-bold border-b border-border pb-2 mb-3 text-sm">Health & Wellness</h4>
-                        <ul className="space-y-2">
-                          {['Health Upwardly Mobile', 'Wellpro', 'Kadji Care'].map(i => <li key={i} className="text-xs text-muted-foreground hover:text-foreground cursor-pointer">{i}</li>)}
-                        </ul>
-                      </div>
-                      <div>
-                        <h4 className="font-bold border-b border-border pb-2 mb-3 text-sm">More</h4>
-                        <ul className="space-y-2">
-                          {['Dermatology', 'Jewellery', 'Business', 'Life Coach'].map(i => <li key={i} className="text-xs text-muted-foreground hover:text-foreground cursor-pointer">{i}</li>)}
-                        </ul>
+                      <div className="flex-1 grid grid-cols-2 gap-6">
+                        {Object.entries(NAV_LINKS.INDUSTRIES.categories).map(([category, items]) => (
+                          <div key={category}>
+                            <h4 className="font-bold border-b border-border pb-2 mb-3 text-sm">
+                              <Link to={`/industries/${slugify(category)}`} className="hover:text-primary transition-colors">
+                                {category.replace('_', ' & ')}
+                              </Link>
+                            </h4>
+                            <ul className="space-y-2">
+                              {items.map((item) => (
+                                <li key={item} className="text-xs text-muted-foreground hover:text-foreground cursor-pointer">
+                                  <Link to={`/industries/${slugify(category)}/${slugify(item)}`}>{item}</Link>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
                       </div>
                     </div>
                     <div className="mt-6 pt-4 border-t border-border">
-                      <a href="#" className="text-sm font-bold text-primary flex items-center gap-2 group">
+                      <Link to="/industries" className="text-sm font-bold text-primary flex items-center gap-2 group">
                         View All Industries <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                      </a>
+                      </Link>
                     </div>
                   </motion.div>
                 </NavigationMenuContent>
@@ -207,39 +199,15 @@ export function Navbar({ isDark, setIsDark }) {
 
               {/* CASE STUDIES */}
               <NavigationMenuItem>
-                <NavigationMenuTrigger className={triggerStyles}>
+                <Link to="/case-studies" className={triggerStyles}>
                   Case Studies
-                </NavigationMenuTrigger>
-                <NavigationMenuContent className="right-0 left-auto">
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="w-[350px] p-6 bg-popover text-popover-foreground rounded-3xl shadow-2xl border border-border"
-                  >
-                    <ul className="space-y-4">
-                      {[
-                        'By Industry',
-                        'By Service (SEO, PPC, CRO)',
-                        'By Outcome (10x Growth, ROI)'
-                      ].map((item) => (
-                        <li key={item}>
-                          <a href="#" className="text-sm font-medium hover:text-primary transition-colors block">{item}</a>
-                        </li>
-                      ))}
-                      <li>
-                        <a href="#" className="text-sm font-bold text-amber-500 hover:text-amber-600 transition-colors flex items-center gap-2">
-                          <Award size={16} /> Featured Case Studies
-                        </a>
-                      </li>
-                    </ul>
-                  </motion.div>
-                </NavigationMenuContent>
+                </Link>
               </NavigationMenuItem>
 
               {/* RESOURCES */}
               <NavigationMenuItem>
                 <NavigationMenuTrigger className={triggerStyles}>
-                  Resources
+                  <Link to="/resources">Resources</Link>
                 </NavigationMenuTrigger>
                 <NavigationMenuContent className="right-0 left-auto">
                   <motion.div
@@ -248,14 +216,11 @@ export function Navbar({ isDark, setIsDark }) {
                     className="w-[300px] p-6 bg-popover text-popover-foreground rounded-3xl shadow-2xl border border-border"
                   >
                     <ul className="space-y-4">
-                      {[
-                        'Blogs & Insights',
-                        'Growth Playbooks',
-                        'Free Tools / Audits',
-                        'Webinars & Reports'
-                      ].map((item) => (
-                        <li key={item}>
-                          <a href="#" className="text-sm font-medium hover:text-primary transition-colors block">{item}</a>
+                      {NAV_LINKS.RESOURCES.map((item) => (
+                        <li key={item.title}>
+                          <Link to={`/resources/${item.path}`} className="text-sm font-medium hover:text-primary transition-colors block">
+                            {item.title}
+                          </Link>
                         </li>
                       ))}
                     </ul>
@@ -266,7 +231,7 @@ export function Navbar({ isDark, setIsDark }) {
               {/* ABOUT */}
               <NavigationMenuItem>
                 <NavigationMenuTrigger className={triggerStyles}>
-                  About
+                  <Link to="/about">About</Link>
                 </NavigationMenuTrigger>
                 <NavigationMenuContent className="right-0 left-auto">
                   <motion.div
@@ -275,14 +240,11 @@ export function Navbar({ isDark, setIsDark }) {
                     className="w-[300px] p-6 bg-popover text-popover-foreground rounded-3xl shadow-2xl border border-border"
                   >
                     <ul className="space-y-4">
-                      {[
-                        'About Us',
-                        'Careers',
-                        'Contact',
-                        'Media & Features'
-                      ].map((item) => (
+                      {NAV_LINKS.ABOUT.map((item) => (
                         <li key={item}>
-                          <a href="#" className="text-sm font-medium hover:text-primary transition-colors block">{item}</a>
+                          <Link to={`/${slugify(item)}`} className="text-sm font-medium hover:text-primary transition-colors block">
+                            {item}
+                          </Link>
                         </li>
                       ))}
                     </ul>
@@ -304,14 +266,19 @@ export function Navbar({ isDark, setIsDark }) {
             {isDark ? <Sun size={18} /> : <Moon size={18} />}
           </button>
 
-          <a href="#" className="hidden sm:block text-sm font-medium text-muted-foreground hover:text-foreground transition-colors mr-2">
-            Talk to an Expert
-          </a>
+          <MagneticButton>
+            <Link
+              to="/contact"
+              className="hidden sm:block text-sm font-medium text-muted-foreground hover:text-foreground transition-colors mr-2 cursor-pointer relative z-50 pointer-events-auto"
+            >
+              Talk to an Expert
+            </Link>
+          </MagneticButton>
 
           <MagneticButton>
-            <a href="#audit" className="px-5 py-2.5 rounded-xl bg-red-600 text-white border border-red-500 font-bold text-xs sm:text-sm shadow-sm hover:bg-red-700 hover:shadow-md hover:-translate-y-0.5 transition-all active:scale-95 whitespace-nowrap flex items-center gap-2">
+            <Link to="/contact" className="px-5 py-2.5 rounded-xl bg-red-600 text-white border border-red-500 font-bold text-xs sm:text-sm shadow-sm hover:bg-red-700 hover:shadow-md hover:-translate-y-0.5 transition-all active:scale-95 whitespace-nowrap flex items-center gap-2">
               <Zap size={16} className="fill-current" /> Get Growth Audit
-            </a>
+            </Link>
           </MagneticButton>
 
           {/* Mobile Toggle */}
@@ -339,27 +306,38 @@ export function Navbar({ isDark, setIsDark }) {
           >
             <nav className="flex flex-col gap-6">
               {['Home', 'Services', 'Solutions', 'Industries', 'Case Studies', 'Resources', 'About'].map((item, i) => (
-                <motion.a
+                <Link
                   key={item}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.1 }}
-                  href="#"
+                  to={item === 'Home' ? '/' : `/${slugify(item)}`}
                   className="text-xl sm:text-2xl font-bold flex items-center justify-between group"
                   onClick={() => setIsMenuOpen(false)}
                 >
-                  {item}
+                  <motion.span
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: i * 0.1 }}
+                  >
+                    {item}
+                  </motion.span>
                   <ArrowRight className="opacity-0 -translate-x-4 group-hover:translate-x-0 group-hover:opacity-100 transition-all text-primary" />
-                </motion.a>
+                </Link>
               ))}
             </nav>
             <div className="mt-auto pt-8 border-t border-border flex flex-col gap-4">
-              <button className="w-full py-4 text-center font-bold bg-red-600 hover:bg-red-700 text-white rounded-xl transition-colors">
+              <Link
+                to="/contact"
+                onClick={() => setIsMenuOpen(false)}
+                className="w-full py-4 text-center font-bold bg-red-600 hover:bg-red-700 text-white rounded-xl transition-colors block"
+              >
                 Get Free Growth Audit
-              </button>
-              <button className="w-full py-4 text-center font-bold border border-border rounded-xl">
+              </Link>
+              <Link
+                to="/contact"
+                onClick={() => setIsMenuOpen(false)}
+                className="w-full py-4 text-center font-bold border border-border rounded-xl block"
+              >
                 Talk to an Expert
-              </button>
+              </Link>
             </div>
           </motion.div>
         )}

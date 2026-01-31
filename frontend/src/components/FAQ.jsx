@@ -34,11 +34,11 @@ export function FAQ() {
             <div className="container mx-auto px-6 max-w-4xl relative z-10">
                 <div className="text-center mb-20">
                     <h2
-                      className="text-2xl md:text-3xl font-extrabold uppercase mb-8 tracking-[0.2em] font-serif text-black dark:text-red-500"
+                        className="text-2xl md:text-3xl font-extrabold uppercase mb-8 tracking-[0.2em] font-serif text-red-600 dark:text-red-500"
                     >
-                      COMMON QUESTIONS
+                        COMMON QUESTIONS
                     </h2>
-                    <h3 className="text-3xl md:text-5xl font-black text-foreground dark:text-white">
+                    <h3 className="text-3xl md:text-5xl font-black text-foreground">
                         Everything You Need to Know
                     </h3>
                 </div>
@@ -55,9 +55,9 @@ export function FAQ() {
                                 : 'bg-transparent border-gray-200 dark:border-white/5 hover:border-[rgba(255,30,30,0.4)]'
                                 }`}
                             style={
-                              activeIndex === index
-                                ? { background: "rgba(255,30,30,0.05)", borderColor: "rgba(255,30,30,0.3)" }
-                                : {}
+                                activeIndex === index
+                                    ? { background: "rgba(255,30,30,0.05)", borderColor: "rgba(255,30,30,0.3)" }
+                                    : {}
                             }
                         >
                             <button
@@ -65,14 +65,14 @@ export function FAQ() {
                                 className="flex items-center justify-between w-full p-6 text-left"
                             >
                                 <span
-                                  className={`text-lg font-bold transition-colors ${activeIndex === index ? '' : 'text-gray-900 dark:text-white'}`}
-                                  style={activeIndex === index ? { color: "#ff1e1e" } : {}}
+                                    className={`text-lg font-bold transition-colors ${activeIndex === index ? '' : 'text-foreground'}`}
+                                    style={activeIndex === index ? { color: "#ff1e1e" } : {}}
                                 >
                                     {faq.question}
                                 </span>
                                 <span
-                                  className={`p-2 rounded-full transition-colors ${activeIndex === index ? 'text-white' : 'bg-gray-100 dark:bg-white/10 text-gray-900 dark:text-white'}`}
-                                  style={activeIndex === index ? { background: "#ff1e1e" } : {}}
+                                    className={`p-2 rounded-full transition-colors ${activeIndex === index ? 'text-white' : 'bg-gray-100 dark:bg-white/10 text-gray-900 dark:text-white'}`}
+                                    style={activeIndex === index ? { background: "#ff1e1e" } : {}}
                                 >
                                     {activeIndex === index ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
                                 </span>
@@ -100,11 +100,11 @@ export function FAQ() {
                 <div className="mt-12 text-center">
                     <p className="text-muted-foreground mb-4">Still have questions?</p>
                     <a
-                      href="#contact"
-                      className="inline-flex items-center justify-center px-8 py-3 text-sm font-bold text-white rounded-full transition-colors"
-                      style={{ background: "#ff1e1e" }}
-                      onMouseEnter={(e) => (e.currentTarget.style.background = "#e61b1b")}
-                      onMouseLeave={(e) => (e.currentTarget.style.background = "#ff1e1e")}
+                        href="#contact"
+                        className="inline-flex items-center justify-center px-8 py-3 text-sm font-bold text-white rounded-full transition-colors"
+                        style={{ background: "#ff1e1e" }}
+                        onMouseEnter={(e) => (e.currentTarget.style.background = "#e61b1b")}
+                        onMouseLeave={(e) => (e.currentTarget.style.background = "#ff1e1e")}
                     >
                         Contact Support
                     </a>

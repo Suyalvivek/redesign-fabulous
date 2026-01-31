@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence} from 'framer-motion';
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 import { TextScramble } from "./TextScramble";
 
@@ -16,18 +16,30 @@ export function LoadingScreen({ onComplete }) {
   ];
 
   useEffect(() => {
-    const interval = setInterval(() => {
+    let interval = null;
+    let completed = false;
+
+    interval = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
           clearInterval(interval);
-          setTimeout(onComplete, 500);
+          if (!completed) {
+            completed = true;
+            if (typeof window !== "undefined")
+              window.__FAB_LOADING_COMPLETE = true;
+            setTimeout(() => {
+              if (typeof onComplete === "function") onComplete();
+            }, 500);
+          }
           return 100;
         }
         return prev + 2;
       });
     }, 40);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+    };
   }, [onComplete]);
 
   useEffect(() => {
@@ -54,13 +66,19 @@ export function LoadingScreen({ onComplete }) {
       </motion.div>
 
       <div className="relative w-full max-w-md px-8">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-12 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mb-12 text-center"
+        >
           <h1 className="text-4xl md:text-5xl font-bold tracking-tighter mb-2">
-           <span className="gradient-text">
-  <TextScramble text="FABULOUS" duration={700} />
-</span>
+            <span className="gradient-text">
+              <TextScramble text="FABULOUS" duration={700} />
+            </span>
           </h1>
-          <p className="text-muted-foreground text-sm tracking-[0.3em] uppercase">Media Agency</p>
+          <p className="text-muted-foreground text-sm tracking-[0.3em] uppercase">
+            Media Agency
+          </p>
         </motion.div>
 
         <div className="relative h-[2px] bg-muted rounded-full overflow-hidden mb-6">
@@ -81,11 +99,11 @@ export function LoadingScreen({ onComplete }) {
               exit={{ opacity: 0, y: -10 }}
               className="text-sm text-muted-foreground"
             >
-<TextScramble
-  key={currentText}
-  text={loadingTexts[currentText]}
-  duration={600}
-/>
+              <TextScramble
+                key={currentText}
+                text={loadingTexts[currentText]}
+                duration={600}
+              />
             </motion.p>
           </AnimatePresence>
           <span className="text-sm font-mono text-primary">{progress}%</span>

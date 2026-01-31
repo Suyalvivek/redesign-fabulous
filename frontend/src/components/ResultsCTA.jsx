@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
@@ -41,13 +42,13 @@ export function ResultsCTA() {
                         viewport={{ once: true }}
                         transition={{ delay: 0.2 }}
                     >
-                        <a
-                            href="#contact"
+                        <Link
+                            to="/#contact"
                             className="group inline-flex items-center gap-3 bg-white text-red-600 px-8 py-4 rounded-full text-lg font-bold tracking-wide hover:bg-black hover:text-white transition-all duration-300 shadow-xl hover:shadow-2xl"
                         >
                             Get Your Growth Plan
                             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                        </a>
+                        </Link>
                     </motion.div>
 
                 </div>
